@@ -1,249 +1,635 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Georgia Access Points — Find care you can afford</title>
-<meta name="robots" content="noindex">
-<style>
-:root{--ink:#17202A;--ink2:#4B5563;--mut:#8A94A3;--line:#E3E7EC;--bg:#F6F7F4;--card:#fff;--green:#1F6F4A;--green2:#E6F2EB;--peach:#B8541B;--peach2:#FBEEE6;--blue:#1E4F8C;--blue2:#E7EEF8;--r:14px}
-*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3","Segoe UI",system-ui,sans-serif}
-a{color:var(--blue)}button{font:inherit;cursor:pointer}
-header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.wrap{max-width:980px;margin:0 auto;padding:0 18px}
-.top{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.01em}
-.brand .pin{width:28px;height:28px;border-radius:50% 50% 50% 0;background:var(--green);transform:rotate(-45deg);display:inline-block;position:relative}
-.brand .pin::after{content:"";position:absolute;inset:8px;background:#fff;border-radius:50%}
-.brand small{display:block;font-weight:400;color:var(--mut);font-size:12px;letter-spacing:0}
-.tabs{display:flex;gap:4px}.tabs button{border:0;background:transparent;padding:8px 12px;border-radius:999px;color:var(--ink2)}
-.tabs button.on{background:var(--green2);color:var(--green);font-weight:600}
-.lang{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 10px;font-size:13px}
-.hero{padding:34px 0 18px}
-.hero h1{font-size:clamp(28px,4.5vw,40px);line-height:1.1;margin:0 0 10px;font-weight:700;letter-spacing:-.01em;max-width:620px}
-.hero p{margin:0;color:var(--ink2);max-width:560px;font-size:17px}
-.search{display:flex;gap:8px;margin-top:18px;max-width:560px}
-.search input{flex:1;font:inherit;font-size:18px;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;min-width:0}
-.search button{background:var(--green);color:#fff;border:0;border-radius:12px;padding:0 18px;font-weight:600;font-size:16px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:13px;color:var(--ink2)}
-.grid{display:grid;grid-template-columns:1fr;gap:14px;margin:18px 0 40px}
-@media(min-width:800px){.grid{grid-template-columns:1.2fr .8fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
-.card h2{font-size:18px;margin:0 0 6px}.card .sub{color:var(--mut);font-size:13px;margin:0 0 12px}
-.site{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
-.site:first-of-type{border-top:0}.site b{display:block}.site .m{color:var(--ink2);font-size:14px}.site .d{text-align:right;white-space:nowrap}
-.site .d strong{display:block;font-size:18px}.site .d small{color:var(--mut)}
-.site button{margin-top:6px;border:1px solid var(--green);color:var(--green);background:#fff;border-radius:8px;padding:5px 10px;font-size:13px;font-weight:600}
-.tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:6px;background:var(--blue2);color:var(--blue);margin-right:4px;vertical-align:middle}
-.tag.rural{background:#F1EFE6;color:#6B5E2E}.tag.mobile{background:var(--peach2);color:var(--peach)}
-label{display:block;font-size:14px;color:var(--ink2);margin:10px 0 4px}
-input[type=number],input[type=text],input[type=tel],select{width:100%;font:inherit;padding:10px 12px;border:1px solid #C9D0D8;border-radius:10px;background:#fff}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.fee{margin-top:14px;padding:14px;border-radius:12px;background:var(--green2);color:var(--green)}
-.fee strong{font-size:28px;display:block;line-height:1.1}.fee span{font-size:14px;color:#2F5F47}
-.btn{background:var(--ink);color:#fff;border:0;border-radius:10px;padding:11px 16px;font-weight:600;width:100%;margin-top:12px}
-.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--ink)}
-.steps{display:flex;gap:6px;margin-bottom:12px}.steps i{flex:1;height:5px;border-radius:3px;background:var(--line)}.steps i.on{background:var(--green)}
-.q{font-size:18px;font-weight:600;margin:4px 0 10px}
-.opts{display:grid;gap:8px}.opts button{text-align:left;border:1px solid #C9D0D8;background:#fff;border-radius:10px;padding:11px 12px}
-.opts button.on{border-color:var(--green);background:var(--green2)}
-.res{border-left:4px solid var(--line);padding:10px 12px;margin:8px 0;background:#fff;border-radius:0 10px 10px 0}
-.res.yes{border-color:var(--green)}.res.maybe{border-color:#C98A1B}.res.no{border-color:#D5DBE2;color:var(--mut)}
-.res b{display:block}.res small{color:var(--ink2)}
-.note{font-size:13px;color:var(--ink2);background:#fff;border:1px dashed #C9D0D8;border-radius:10px;padding:10px 12px;margin-top:12px}
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 16px;border-radius:12px;opacity:0;transition:.25s;max-width:92vw;font-size:15px;z-index:9}
-.toast.show{opacity:1;transform:translateX(-50%)}
-footer{color:var(--mut);font-size:13px;padding:20px 0 40px;border-top:1px solid var(--line)}
-.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:800px){.kpis{grid-template-columns:repeat(4,1fr)}}
-.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}.kpi .l{font-size:12px;color:var(--mut)}.kpi .v{font-size:26px;font-weight:700;letter-spacing:-.01em}.kpi .d{font-size:12px;color:var(--ink2)}
-.bars{margin-top:8px}.bar{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:10px;font-size:14px;padding:5px 0}
-.bar i{display:block;height:12px;border-radius:6px;background:var(--green)}.bar i.e{background:var(--peach)}.bar span{text-align:right;color:var(--ink2)}
-table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:var(--mut);font-weight:600;font-size:12px;border-bottom:1px solid var(--line);padding:6px 4px}td{padding:7px 4px;border-bottom:1px solid #EEF1F4}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-.pill{font-size:11px;padding:2px 7px;border-radius:6px;background:var(--green2);color:var(--green)}.pill.w{background:#FBF3E0;color:#8A5A0B}
-.hid{display:none}
-.callout{background:var(--blue2);color:var(--blue);border-radius:12px;padding:12px 14px;font-size:14px;margin-top:12px}
-@media print{header,.tabs,.toast{display:none}}
-</style>
-</head>
-<body>
-<header><div class="wrap top">
-  <div class="brand"><span class="pin"></span><div>Georgia Access Points<small>Care you can afford, near you</small></div></div>
-  <nav class="tabs"><button class="on" data-v="public">Find care</button><button data-v="state">State view</button></nav>
-  <button class="lang" id="lang">Español</button>
-</div></header>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102B49"><title>Care This Way · Georgia Access Points demonstration</title><style>:root{color-scheme:light;--navy:#102b49;--ink:#122c43;--muted:#435e71;--yellow:#f7c744;--cream:#fff3c6;--fog:#eff4f6;--line:#d1dde3;--teal:#136655;--page:#f4f7f8;font:100%/1.5 "Avenir Next",Avenir,Arial,sans-serif;color:var(--ink);background:var(--page)}
+*{box-sizing:border-box}body{margin:0;font-size:1rem}button,select,input{font:inherit}button,select{cursor:pointer}button,input,select{accent-color:var(--navy)}a{color:#145877;text-underline-offset:.15em}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #167dad;outline-offset:3px}button{border-radius:7px;border:1px solid transparent;color:var(--navy);font-weight:650;line-height:1.3}button:disabled{opacity:.48;cursor:not-allowed}button:hover:not(:disabled){filter:brightness(.95)}.wrap{max-width:1320px;margin:auto;padding-left:clamp(1rem,4.7vw,4.5rem);padding-right:clamp(1rem,4.7vw,4.5rem)}header,nav{background:#fff}.top,.lockup,.tools,.row,.actions,.navinner,.sectionHead,.spread,.check{display:flex;align-items:center}.top{min-height:82px;justify-content:space-between;gap:1rem}.lockup{gap:1.25rem}.lockup img{width:182px;height:auto;display:block}.divider{height:27px;width:1px;background:var(--line)}.project{font-size:.94rem;font-weight:650;color:var(--navy)}.tools,.actions,.row{gap:.7rem}.sample,.chip{display:inline-flex;align-items:center;width:fit-content;border-radius:100px;padding:.26rem .72rem;font-size:.87rem;font-weight:650;line-height:1.45;background:#eaf0f4;color:#263f51}.sample{color:#734a0c;background:#fff4ce}.chip.ok,.ok.chip,.chip.success{background:#dcefe8;color:#105c4a}.chip.warn,.chip.warning{background:var(--cream);color:#745012}.primary,.secondary,.textbtn{padding:.61rem .93rem;min-height:40px}.primary{color:white;background:var(--navy);border-color:var(--navy)}.secondary{background:white;border-color:#bfcdd6}.textbtn{background:transparent;color:#35516a;text-decoration:underline;text-underline-offset:.2em;padding-left:.28rem;padding-right:.28rem}.navinner{gap:clamp(.3rem,2.9vw,3.1rem);overflow:auto}.navinner button{border:0;border-radius:0;white-space:nowrap;padding:1rem .05rem .78rem;background:white;color:#496173;font-size:1rem;border-bottom:4px solid transparent}.navinner button[aria-current=page]{border-bottom-color:var(--yellow);color:var(--navy)}nav{box-shadow:0 1px 0 var(--line)}main{padding-top:2.2rem;padding-bottom:2.5rem;min-height:70vh}h1,h2,h3,h4,p,ul,ol,dl{margin-top:0}h1,h2,h3{line-height:1.14;letter-spacing:-.025em}h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(2.35rem,4.6vw,4.1rem);margin:0 0 .75rem}h2{font-size:clamp(1.28rem,2.2vw,1.65rem);margin-bottom:.6rem}h3{font-size:1.12rem;margin-bottom:.45rem}.eyebrow{font-size:.77rem;font-weight:800;letter-spacing:.085em;text-transform:uppercase;color:#4a6375;margin:0 0 .65rem}.hero{background:var(--navy);color:white;border-radius:12px;padding:clamp(1.45rem,3.2vw,2.8rem);margin:0 0 1.5rem;display:flex;align-items:flex-end;justify-content:space-between;gap:1.6rem;box-shadow:inset 7px 0 var(--yellow)}.hero p{max-width:68ch;color:#e2edf1;margin-bottom:0}.hero .eyebrow{color:var(--yellow);margin-bottom:.7rem}.hero label{color:white}.heroSelect{font-size:.9rem;font-weight:650;min-width:min(100%,14rem)}.heroSelect select{margin-top:.4rem}.hero select{width:100%}select,input[type=number]{padding:.62rem .8rem;color:var(--navy);background:white;border:1px solid #abbdca;border-radius:6px;max-width:100%}.caseLayout{display:grid;grid-template-columns:minmax(205px,.32fr) minmax(0,1fr);gap:1.25rem;align-items:start}.casefile,.panel,.inset{background:white;border:1px solid var(--line);border-radius:10px}.casefile,.panel{padding:clamp(1.25rem,2.3vw,2rem);margin:0 0 1.25rem}.casefile{background:#e9f0f3}.casefile h2{font-size:2rem;font-weight:650}.casefile>p{color:var(--muted);font-size:.94rem}.casefile dl{margin:1.25rem 0 0;border-top:1px solid #c4d1d9}.casefile dt{font-size:.83rem;color:var(--muted);margin-top:.9rem}.casefile dd{margin:.12rem 0 0;font-weight:650}.sectionHead,.spread{justify-content:space-between;gap:.8rem;align-items:flex-start;margin-bottom:.8rem}.sectionHead .eyebrow{margin-bottom:.37rem}.sectionHead h2,.sectionHead h3,.spread h3{margin:0}.story{font-size:1.035rem}.steps{list-style:none;margin:.4rem 0 1.25rem;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem}.steps li{border-top:4px solid #d7e2e7;padding:.4rem 0 .05rem;color:var(--muted);font-size:.85rem}.steps .current{border-color:var(--yellow);color:var(--navy);font-weight:800}.steps .done{border-color:#4c8b79;color:var(--teal)}.optionList{display:grid;gap:.5rem;margin-bottom:1rem}.slot{display:flex;align-items:center;gap:.65rem;padding:.75rem;text-align:left;border:1px solid var(--line);background:white}.slot.selected{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);background:#f0f5f7}.slot small,.slot strong{display:block;font-size:.88rem}.slot small{color:var(--muted);font-weight:500}.slot strong{margin-left:auto}.selector{width:1rem;height:1rem;flex:0 0 1rem;border:2px solid #90a6b4;border-radius:50%}.selected .selector{border:5px solid var(--navy)}.ticket,.notice,.alert{padding:1rem 1.15rem;border-radius:7px;margin:.7rem 0 1rem}.ticket,.notice{background:#e5f2ed;border-left:4px solid #44816d}.alert{background:var(--cream);border-left:4px solid #c59a21}.ticket p,.notice p,.alert p{margin:.35rem 0}.check{align-items:flex-start;gap:.5rem;margin:.6rem 0 1rem}.check input{margin-top:.27rem;width:1rem;height:1rem;flex:none}.actions{flex-wrap:wrap;margin:.8rem 0 0}.grid2,.grid3,.grid4,.metrics{display:grid;gap:1rem}.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid4,.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}.inset,.kv,.metric{padding:1rem 1.1rem}.inset{background:#f8fafb}.muted,small,.sourceNote{color:var(--muted)}.metric,.kv{background:#edf3f5;border-radius:8px}.metric label,.metric small,.kv small{display:block}.metric strong{display:block;color:var(--navy);line-height:1.18;font-size:clamp(1.4rem,2.6vw,2.15rem);letter-spacing:-.035em;margin:.4rem 0}.kv b,.kv strong{color:var(--navy)}.metrics{margin-bottom:1.25rem}.decision{border-top:1px solid var(--line);padding:1rem 0}.decision:last-child{padding-bottom:0}.decision summary{cursor:pointer;font-weight:700}.decision p{margin:.7rem 0 0}.tableScroll,.scroll,.table-scroll{overflow-x:auto;max-width:100%}table{border-collapse:collapse;font-size:.93rem;width:100%}td,th{text-align:left;padding:.62rem .55rem;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:700;background:#edf3f5}caption{text-align:left;font-weight:700;margin-bottom:.6rem}.panel>.sectionHead+table{margin-top:1rem}.logline{padding:.6rem 0;border-bottom:1px solid var(--line)}.logline strong{margin-right:.4rem}.formrow{display:grid;gap:.3rem}footer{display:flex;justify-content:space-between;gap:1rem;padding-top:1.15rem;padding-bottom:1.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.89rem}dialog{max-width:min(36rem,93vw);max-height:85vh;border:1px solid var(--line);border-radius:12px;padding:1.8rem;color:var(--ink);box-shadow:0 25px 90px #0e2b4940}dialog::backdrop{background:#102b497d}.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.skip:focus{position:absolute;z-index:9;top:5px;left:5px;padding:.5rem;background:white}.guideList{padding-left:1.35rem}.guideList li{margin:.75rem 0}.guideList strong{display:block}
+@media(max-width:840px){.hero{align-items:flex-start;flex-direction:column}.caseLayout{grid-template-columns:1fr}.casefile{margin-bottom:0}.casefile dl{display:grid;grid-template-columns:1fr 1fr;column-gap:1rem}.casefile dt,.casefile dd{margin:.3rem 0}.grid4,.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.lockup{gap:.7rem}.lockup img{width:147px}.project{font-size:.84rem}.top{min-height:70px}}@media(max-width:620px){.top{flex-wrap:wrap;padding-top:.85rem;padding-bottom:.65rem;row-gap:.5rem}.lockup .divider,.lockup .project{display:none}.tools{gap:.4rem}.tools .sample{font-size:.76rem}.tools>button{font-size:.86rem;padding:.45rem;min-height:34px}.top .lockup img{width:136px}.navinner{gap:1.1rem}.navinner button{font-size:.9rem}.hero{padding:1.3rem}.grid2,.grid3{grid-template-columns:1fr}.grid4,.metrics{gap:.5rem}.sectionHead,.spread{flex-wrap:wrap}.slot{flex-wrap:wrap}.slot strong{margin-left:1.65rem}.heroSelect{width:100%}main{padding-top:1.1rem}.casefile,.panel{padding:1rem}footer{flex-direction:column}.check{font-size:.93rem}.panel{overflow-wrap:anywhere}.tableScroll{overflow-wrap:normal}}@media print{header nav,.tools,.navinner,.actions,button,dialog{display:none}.wrap{padding:0}.hero,.panel,.casefile{break-inside:avoid}.hero{color:#102b49;background:white}.hero p,.hero .eyebrow{color:#102b49}body{background:white}}
+.rx-actions button,.rx-options button{margin:.2rem .45rem .2rem 0}.kv small,.kv strong{display:block}.rx-actions details,.rx-options,.rx-log{margin:.75rem 0}.rx-actions summary,.rx-options summary,.panel summary{cursor:pointer}.finView .panel{margin-bottom:0}.finView .trend{margin:0}.bars{height:145px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:end;gap:clamp(3px,1vw,12px);padding:.5rem 0 0;border-bottom:1px solid var(--line);margin-bottom:.5rem}.barCol{height:100%;min-width:0;position:relative;display:flex;align-items:end;justify-content:center}.barCol span{display:block;width:100%;height:var(--height);background:#254d68;border-radius:3px 3px 0 0;min-height:3px}.barCol:nth-last-child(1) span{background:#f2c247}.barCol small{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-size:.73rem;background:#ffffffed;border-radius:2px;padding:0 .12rem}.sources p:last-child{margin-bottom:0}#confirmReset{margin-bottom:1rem}
+.pilotTabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:-.2rem 0 1.15rem}.pilotTabs button{min-height:42px}.pilotPresets .actions{margin-top:.35rem}.pilotLayout{display:grid;grid-template-columns:minmax(240px,.76fr) minmax(0,1.62fr);gap:1.2rem;align-items:start}.pilotFields{display:grid;gap:.74rem;margin:1rem 0}.pilotFields label{display:grid;gap:.23rem;font-size:.91rem;font-weight:650}.pilotFields select{width:100%;background-color:white}.pilotControls p:last-child,.pilotResult .notice,.pilotResult .alert{margin-bottom:0}.bigResult{display:flex;align-items:center;gap:1rem;margin:.9rem 0 1.4rem}.bigResult strong,.evidenceStat{font-family:Georgia,"Times New Roman",serif;color:var(--navy);font-weight:500;font-size:clamp(2.5rem,5.2vw,4.6rem);line-height:1;letter-spacing:-.045em}.bigResult span{color:var(--muted);font-size:.94rem}.pilotBar{margin:.9rem 0}.pilotBar>div:first-child{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;font-size:.96rem}.pilotTrack{display:block;position:relative;height:.8rem;overflow:hidden;border-radius:3px;margin-top:.35rem;background:#e1e9ed}.pilotFill{height:100%;border-radius:3px}.pilotFill.pilot{background:#173d58}.pilotFill.control{background:#839caf}.pilotMetrics{grid-template-columns:repeat(2,minmax(0,1fr));margin:1.3rem 0 1rem}.evidencePair .panel{border-top:4px solid #f7c744}.evidencePair .pp{color:#184c5b;font-size:1rem;font-weight:700;margin:1rem 0 0}.evidenceStat{font-size:clamp(2.2rem,4vw,3.4rem);margin:.7rem 0}.pilotHero p{max-width:76ch}@media(max-width:840px){.pilotLayout{grid-template-columns:1fr}.pilotFields{grid-template-columns:repeat(2,minmax(0,1fr))}.pilotControls{margin-bottom:0}}@media(max-width:480px){.pilotFields{grid-template-columns:1fr}.pilotTabs{gap:.35rem}.pilotTabs button{padding:.55rem .65rem;font-size:.89rem}.bigResult{align-items:start;flex-direction:column;gap:.35rem}.pilotPresets .actions button{flex:1 1 45%}}
+</style></head>
+<body><a href="#main" class="skip">Skip to workspace</a><header><div class="top wrap"><div class="lockup"><img src="data:image/webp;base64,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" alt="Care This Way"><span class="divider"></span><span class="project">Georgia Access Points</span></div><div class="tools"><span class="sample">Synthetic data</span><button type="button" id="help" class="secondary">Walkthrough</button><button type="button" id="reset" class="textbtn">Reset</button></div></div></header><nav aria-label="Program views"><div id="tabs" class="wrap navinner"><button data-view="pilot">90-day pilot</button><button data-view="care">Patient journey</button><button data-view="pharmacy">Pharmacy controls</button><button data-view="finance">Year 1 budget</button><button data-view="report">State oversight</button></div></nav>
+<main id="main" tabindex="-1" class="wrap"></main><footer class="wrap"><span>Cura Consulting Group LLC</span><span>Committee demonstration · all records are fictional</span></footer><dialog id="dialog"><div id="dialogContent"></div><button id="closeDialog" type="button" class="secondary">Close</button></dialog><div role="status" aria-live="polite" id="live" class="sr"></div>
+<script>(() => {
+  const cases = {
+    rural:{label:'Rural hospital discharge',county:'Ben Hill',code:'BH-014',resident:'Jordan M.',source:'Hospital discharge planner',detail:'Jordan needs a follow-up visit after leaving the hospital. The nearest clinic with an open slot is a 42-minute drive.',need:'Primary care follow-up',distance:'42 minutes',safe:'Phone call only'},
+    urban:{label:'Urban clinic referral',county:'Fulton',code:'FU-032',resident:'Avery T.',source:'Community navigator',detail:'Avery works weekdays and wants an evening appointment. A navigator can check the clinic’s fee before Avery decides.',need:'Primary care intake',distance:'18 minutes',safe:'Text message'},
+    school:{label:'School community referral',county:'Ben Hill',code:'BH-057',resident:'Sam R.',source:'School family liaison',detail:'A parent asks about care for themselves at a school event. The liaison can offer a voluntary adult-clinic referral and ask privately about a family planning referral.',need:'Adult primary care',distance:'36 minutes',safe:'Patient calls back'}
+  };
+  const options = {
+    rural:[['clinic','Pine Crossing Health Center','In person · 42-minute drive','Day 7 · 10:30 a.m.',7],['mobile','Cedar Route mobile clinic','Mobile clinic · 14-minute drive','Day 5 · 1:30 p.m.',5],['video','Pine Crossing video visit','Telehealth · approved service area','Day 4 · 11:00 a.m.',4]],
+    urban:[['clinic','Westside Community Clinic','In person · 18-minute drive','Day 6 · 5:30 p.m.',6],['video','Westside video visit','Telehealth · approved service area','Day 3 · 4:30 p.m.',3]],
+    school:[['clinic','Cedar Adult Health Center','Adult clinic · 36-minute drive','Day 8 · 9:30 a.m.',8],['mobile','Cedar Route mobile clinic','Staffed adult session · 12-minute drive','Day 6 · 2:30 p.m.',6],['video','Cedar adult video visit','Telehealth · approved service area','Day 5 · 10:00 a.m.',5]]
+  };
+  const labels = {'New':'New referral','Finding':'Finding a visit','Booked':'Visit booked','Missed':'Missed visit','Visited':'Visit completed'};
+  function initial(k){return {key:k,status:'New',choice:'',blocked:false,scope:false,transport:false,screen:'Deferred',outreach:false,family:'Not requested',limited:false,coverage:false,linked:false,days:null,events:[],error:''}}
+  const badge=(v,kind='')=>'<span class="chip '+kind+'">'+v+'</span>';
+  function button(label,a,style='secondary',disabled=false){return '<button type="button" class="'+style+'" data-act="care:'+a+'" '+(disabled?'disabled':'')+'>'+label+'</button>'}
+  function log(c,role,action){c.events.push({role,event:action,id:c.events.length+1,ref:cases[c.key].code});}
+  function act(a,s){
+    if(a.startsWith('set:case:')){const k=a.split(':')[2];if(cases[k]){s.caseKey=k;s.care=s.cases[k]}return}
+    const c=s.care;const opts=options[c.key];c.error='';
+    if(a==='open'&&c.status==='New'){c.status='Finding';log(c,'Navigator','Referral opened and contact preference confirmed');}
+    else if(a==='capacity'&&['Finding','Missed'].includes(c.status)){c.blocked=!c.blocked;c.choice='';c.scope=false;log(c,'Scheduler',c.blocked?'Local appointments unavailable; referral remains open':'Fresh local availability received');}
+    else if(a==='transport'&&['Finding','Missed'].includes(c.status)){c.transport=!c.transport;}
+    else if(a==='scope'&&['Finding','Missed'].includes(c.status)){c.scope=!c.scope;}
+    else if(a.startsWith('pick:')&&['Finding','Missed'].includes(c.status)){
+      const k=a.slice(5);if(opts.some(o=>o[0]===k)&&!c.blocked){c.choice=k;c.scope=false;}
+    } else if(a==='book'&&['Finding','Missed'].includes(c.status)){
+      const o=opts.find(o=>o[0]===c.choice);
+      if(c.blocked||!o){c.error='Select an available appointment before booking.';return}
+      if(c.choice==='video'&&!c.scope){c.error='Confirm the center’s clinical and location checks before booking video.';return}
+      c.status='Booked';c.linked=true;c.days=o[4];log(c,'Health center','Clinic accepted referral and reserved '+o[3]+' at '+o[1]);
+    } else if(a==='complete'&&c.status==='Booked'){c.status='Visited';log(c,'Health center','Visit completed and encounter recorded');}
+    else if(a==='miss'&&c.status==='Booked'){c.status='Missed';c.choice='';c.scope=false;c.days=null;log(c,'Health center','Missed visit; returned to navigator for rebooking');}
+    else if(a==='request'&&c.blocked&&['Finding','Missed'].includes(c.status)){if(!c.escalated){log(c,'Navigator','Asked county coordinator for another staffed session');c.escalated=true;}}
+    else if(a==='outreach'&&c.status!=='New'){c.outreach=!c.outreach;log(c,'Resident',c.outreach?'Opted in to future coverage contact':'Withdrew future contact consent');}
+    else if(a==='family'&&c.status!=='New'&&c.family==='Not requested'){c.family='Permission recorded';log(c,'Resident','Chose private two-way family planning referral');}
+    else if(a==='referfamily'&&c.family==='Permission recorded'){c.family='Referral accepted';log(c,'Navigator','Family planning partner accepted the synthetic referral');}
+    else if(a==='limited'&&c.family==='Referral accepted'&&!c.limited){c.limited=true;log(c,'Center billing','Limited family-planning benefit recorded; check service overlap');}
+    else if(a==='screen'&&c.status!=='New'&&c.screen==='Deferred'){c.screen='Application referred';log(c,'Navigator','Referred for an official full-coverage determination');}
+    else if(a==='coverage'&&c.screen==='Application referred'&&!c.coverage){c.coverage=true;c.screen='Coverage confirmed';log(c,'Coverage reviewer','External full-coverage confirmation simulated; starts sample month 3, day 1');}
+  }
+  function render(s){
+    const c=s.care,rec=cases[c.key],o=options[c.key].find(x=>x[0]===c.choice);
+    const idx=({New:0,Finding:1,Missed:1,Booked:2,Visited:3})[c.status];
+    let work='';
+    if(c.status==='New'){
+      work='<p>Start with the referring partner’s note. The navigator confirms how the resident wants to be contacted before offering a visit.</p>'+button('Open referral','open','primary');
+    } else if(['Finding','Missed'].includes(c.status)){
+      work='<div class="row spread"><h3>Choose an appointment</h3>'+button(c.blocked?'Restore available slots':'Test no available slots','capacity','textbtn')+'</div>';
+      if(c.blocked){work+='<div class="alert"><b>No staffed slots are available.</b><p>Keep this referral open. Ask a county coordinator about a mobile session, another center or a clinically appropriate video visit. A waiting resident is not counted as newly linked.</p>'+button(c.escalated?'Request recorded':'Request another session','request','secondary',c.escalated)+'</div>';}
+      else{
+        work+='<p class="muted">The clinic confirms its sliding fee from income and household size. This example uses a $20 estimate.</p><div class="optionList">'+options[c.key].map(v=>'<button class="slot '+(c.choice===v[0]?'selected':'')+'" aria-pressed="'+(c.choice===v[0])+'" data-act="care:pick:'+v[0]+'"><span class="selector"></span><span><b>'+v[1]+'</b><small>'+v[2]+'</small></span><strong>'+v[3]+'</strong></button>').join('')+'</div>';
+        if(c.choice==='video')work+='<label class="check"><input type="checkbox" data-act="care:scope" '+(c.scope?'checked':'')+'>Center verified patient location, service area or allowed continuity exception, clinical fit and licensure.</label>';
+        if(c.key!=='urban')work+='<label class="check"><input type="checkbox" data-act="care:transport" '+(c.transport?'checked':'')+'>Resident requested transportation follow-up.</label>';
+        work+=button('Confirm appointment','book','primary',!c.choice||c.choice==='video'&&!c.scope);
+      }
+    } else if(c.status==='Booked'){
+      work='<div class="ticket"><span class="eyebrow">Confirmed appointment</span><h3>'+o[1]+'</h3><p>'+o[3]+' · $20 estimated fee</p></div><p>The clinic records the outcome. A missed visit goes back to the navigator, and rebooking counts the same resident only once.</p><div class="actions">'+button('Record completed visit','complete','primary')+button('Record missed visit','miss')+'</div>';
+    } else {
+      work='<div class="notice"><b>Visit completed at '+o[1]+'.</b><p>The state view now counts a completed visit. The center still checks eligibility for any prescription advance separately.</p></div><div class="actions"><button class="primary" data-view="pharmacy">Open pharmacy controls</button><button class="secondary" data-view="report">View oversight</button></div>';
+    }
+    const optional=c.status==='New'?'':'<section class="panel"><div class="sectionHead"><div><div class="eyebrow">Patient choice</div><h2>Optional referrals and consent</h2></div></div><div class="grid2"><div class="inset"><h3>Family planning</h3><p>Offer a private referral with permission. Use the resident’s safe contact method. A limited benefit changes billing only for a covered service.</p>'+badge(c.limited?'Limited benefit recorded':c.family)+'<div class="actions">'+(c.family==='Not requested'?button('Record permission','family'):c.family==='Permission recorded'?button('Send partner referral','referfamily'):!c.limited?button('Record limited benefit','limited'):'')+'</div></div><div class="inset"><h3>Coverage follow-up</h3><p>Booking stands if screening is deferred. Confirm full coverage and its effective date with the payer before adjusting bridge payments.</p>'+badge(c.screen)+'<div class="actions">'+(c.screen==='Deferred'?button('Refer for coverage','screen'):c.screen==='Application referred'?button('Simulate confirmed full coverage','coverage'):'')+'</div><label class="check"><input type="checkbox" data-act="care:outreach" '+(c.outreach?'checked':'')+'>Resident agrees to future state outreach.</label></div></div></section>';
+    return '<section class="hero"><div><p class="eyebrow">Patient journey</p><h1>From referral to first visit</h1><p>Walk one resident through the decisions a navigator and a health center would make together.</p></div><label class="heroSelect">Patient scenario<select data-field="care:case">'+Object.entries(cases).map(([k,v])=>'<option value="'+k+'" '+(k===c.key?'selected':'')+'>'+v.label+'</option>').join('')+'</select></label></section><div class="caseLayout"><aside class="casefile"><div class="eyebrow">Synthetic case · '+rec.code+'</div><h2>'+rec.resident+'</h2><p>'+rec.county+' County · Adult resident</p><dl><dt>Referral source</dt><dd>'+rec.source+'</dd><dt>Requested service</dt><dd>'+rec.need+'</dd><dt>Nearest clinic</dt><dd>'+rec.distance+'</dd><dt>Safe contact preference</dt><dd>'+rec.safe+'</dd></dl></aside><section class="panel journey"><div class="sectionHead"><div><div class="eyebrow">Care coordination</div><h2>'+rec.label+'</h2></div>'+badge(labels[c.status],c.status==='Visited'?'ok':'')+'</div><p class="story">'+rec.detail+'</p><ol class="steps">'+['Referral','Find a visit','Booked','Seen'].map((x,i)=>'<li class="'+(i<idx?'done':i===idx?'current':'')+'">'+x+'</li>').join('')+'</ol>'+work+(c.error?'<p role="alert" class="alert">'+c.error+'</p>':'')+'</section></div>'+optional;
+  }
+  window.Care={initial,act,render,cases};
+})();
+</script><script>(() => {
+  "use strict";
 
-<main class="wrap">
-<section id="public">
-  <div class="hero">
-    <h1 id="h1">No insurance? You can still see a doctor this week.</h1>
-    <p id="h1p">Community health centers across Georgia see everyone, insured or not, and charge based on what you earn. Enter your ZIP code to find the closest one, see what a visit costs, and book.</p>
-    <form class="search" id="zipform"><input id="zip" inputmode="numeric" pattern="[0-9]*" maxlength="5" placeholder="ZIP code" aria-label="ZIP code" value="31201"><button type="submit">Find care</button></form>
-    <div class="chips"><button data-z="30310">Atlanta</button><button data-z="31201">Macon</button><button data-z="31401">Savannah</button><button data-z="31701">Albany</button><button data-z="30501">Gainesville</button><button data-z="39817">Bainbridge</button><button data-z="30720">Dalton</button></div>
-  </div>
+  const dollars = new Intl.NumberFormat("en-US", {style:"currency", currency:"USD", maximumFractionDigits:0});
+  const escape = value => String(value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  const button = (key, label, primary = false) => '<button type="button" class="'+(primary?"primary":"secondary")+'" data-act="rx:'+escape(key)+'">'+escape(label)+'</button>';
+  const details = (title, body) => '<details><summary>'+escape(title)+'</summary><div class="rx-options">'+body+'</div></details>';
+  const money = n => dollars.format(n);
+  const SOURCE = {center:"Center clinical lead", registry:"GPCA", filing:"Center pharmacy lead", terms:"Independent administrator", capital:"Custodian", ledger:"Ledger match", bank:"Controlled account", review:"Independent reviewer", policy:"Policy scenario", system:"Scenario clock"};
+  const certifiedSpread = 1000;
+  const advancedPrincipal = 850;
+  const states = {
+    setup:"Facility on hold", certify:"Eligibility review", missing:"Record missing", ineligible:"Fill excluded",
+    file:"Ready for filing", returned:"Filing returned", verify:"Participation check", approve:"Credit decision",
+    release:"Approved draw", paid:"Awaiting rebate", mismatch:"Unmatched deposit", receipt:"Match ready",
+    denied:"Documented denial", settled:"Repaid", overdraft:"Approval held", reversed:"Reversal under review"
+  };
+  function initial() {
+    return {stage:"setup", caseId:"RX-041", source:"sample", pilot:false, terms:false, day:0, completeDay:null,
+      outstanding:0, exception:false, events:[], review:false, suspended:false, centerCap:1500, makerCap:2000, denialRate:0.02,
+      deposit:0, received:0, residual:0, remittance:null, lastSweep:null, notice:"", verified:false, closed:false, certifiedClose:false};
+  }
+  function record(r, role, event, source, amount=0, extra={}) {
+    const id="E"+String(r.events.length+1).padStart(3,"0");
+    r.events.push({id, caseId:r.caseId, day:r.day, role, event, source, amount, balance:r.outstanding, ...extra});
+    r.notice=event;
+    return id;
+  }
+  function age(r) {return r.completeDay===null?null:r.day-r.completeDay;}
+  function ageFlag(r) {return age(r)!==null && age(r)>=10 && r.outstanding>0;}
+  function refresh(r) {
+    r.exception=r.review || r.suspended || ageFlag(r) || ["missing","ineligible","returned","overdraft","denied","mismatch","reversed"].includes(r.stage);
+    if(r.stage==="setup" && r.pilot && r.terms)r.stage="certify";
+  }
+  function selectedCare(r,s) {return r.linkedKey ? s.cases?.[r.linkedKey] : s.care;}
+  function certify(r,s) {
+    if(r.source==="current" && selectedCare(r,s)?.status!=="Visited")return;
+    record(r,SOURCE.center,"Center certified in-scope encounter, patient relationship, product, units and channel.","ENC-"+r.caseId+" / DISP-"+r.caseId);
+    r.stage="file";
+  }
+  function runClock(r) {
+    const n=age(r);
+    if(n===null || r.outstanding<=0 || n>=60)return;
+    const next=n<10?10:n<30?30:60;
+    r.day=r.completeDay+next;
+    if(next===60){r.suspended=true; r.review=true;}
+    record(r,SOURCE.system,next===10?"Day 10 flag. Contact the manufacturer about the outstanding filing.":next===30?"Day 30 escalation. Refer outstanding amount to the administrator.":"Day 60. Suspend further draws for this center and open loss review.","AGING-"+r.caseId);
+  }
+  function deposit(r,amount) {
+    r.deposit=amount; r.stage="receipt";
+    r.remittance={filing:r.caseId,fill:r.caseId,deposit:r.caseId,amount,batchCredit:amount+200,otherLines:250,offsets:50};
+    record(r,SOURCE.bank,"Rebate of "+money(amount)+" posted to the center-titled controlled account.","BANK-"+r.caseId+"-"+(r.events.length+1));
+  }
+  function sweep(r) {
+    const amount=r.deposit;
+    const batch=r.remittance;
+    if(!amount || !r.outstanding || !batch || batch.filing!==r.caseId || batch.fill!==r.caseId || batch.deposit!==r.caseId || batch.amount!==amount || batch.batchCredit!==amount+batch.otherLines-batch.offsets)return;
+    const principal=Math.min(amount,r.outstanding),residual=amount-principal;
+    record(r,SOURCE.ledger,"Filing, dispensing detail and bank credit matched on the same claim.","FILING / DISP / BANK • "+r.caseId);
+    r.outstanding-=principal; r.residual+=residual; r.received+=amount;r.deposit=0;
+    const id=record(r,SOURCE.capital,"Principal swept "+money(principal)+"; center residual "+money(residual)+".","SWEEP-"+r.caseId+"-"+(r.events.length+1),-principal);
+    r.lastSweep={id,principal,residual,amount};
+    r.remittance=null;
+    r.stage=r.outstanding===0?"settled":"paid";
+    if(r.stage==="settled")r.closed=false;
+  }
+  function act(action,s) {
+    const r=s.rx || (s.rx=initial());
+    const is=(...a)=>a.includes(r.stage);
+    if(action==="pilot" && is("setup") && !r.pilot){
+      r.pilot=true;record(r,SOURCE.policy,"Active federal pilot and eligible product assumed for this scenario.","MOCK-PILOT");
+    }else if(action==="terms" && is("setup") && !r.terms){
+      r.terms=true;record(r,SOURCE.policy,"Signed line, permitted reserve, approved limits and center-controlled bank routing assumed.","MOCK-TERMS");
+    }else if(action==="sample" && is("setup","certify") && r.source!=="sample"){
+      r.source="sample";r.linkedKey=null;r.caseId="RX-041";record(r,SOURCE.center,"Loaded a separate qualifying prior visit for this example.","ENC-RX-041");
+    }else if(action==="current" && is("setup","certify") && r.source!=="current"){
+      r.source="current";r.linkedKey=s.caseKey;r.caseId="RX-042";record(r,SOURCE.center,"Selected the resident in the care walkthrough for eligibility review.","REF-RX-042");
+    }else if(action==="certify" && is("certify")){
+      certify(r,s);
+    }else if(action==="missing" && is("certify")){
+      r.stage="missing";record(r,SOURCE.center,"Held certification. The clinical link is missing; the care referral stays open.","EX-"+r.caseId);
+    }else if(action==="fix" && is("missing") && (r.source==="sample" || selectedCare(r,s)?.status==="Visited")){
+      r.stage="certify";record(r,SOURCE.center,"Documented the encounter link and returned the fill for a fresh certification.","ENC-ADD-"+r.caseId);
+    }else if(action==="exclude" && is("certify")){
+      r.stage="ineligible";record(r,SOURCE.center,"Excluded this fill: the sample channel is outside the center’s approved arrangement.","DISP-"+r.caseId);
+    }else if(action==="newSample" && is("ineligible")){
+      const serial=Number(r.caseId.slice(3))||42;r.caseId="RX-"+String(serial+10).padStart(3,"0");
+      r.source="sample";r.stage="certify";record(r,SOURCE.center,"Opened a different synthetic fill with a qualifying prior encounter.","ENC-"+r.caseId);
+    }else if(action==="file" && is("file","returned")){
+      r.day+=r.stage==="file"?4:2;r.completeDay=r.day;r.stage="verify";
+      record(r,SOURCE.filing,"Complete filing accepted. The ten-calendar-day response clock starts now.","FILING-"+r.caseId);
+    }else if(action==="incomplete" && is("file")){
+      r.day+=4;r.stage="returned";record(r,SOURCE.filing,"Submission returned for missing data. Complete and resubmit before a draw.","RETURN-"+r.caseId);
+    }else if(action==="verify" && is("verify")){
+      r.verified=true;r.stage="approve";record(r,SOURCE.registry,"GPCA verified the participating center against the registration record.","REG-"+r.caseId);
+    }else if(["tightCenter","tightMaker","highDenials","normalLimits"].includes(action) && is("approve","overdraft")){
+      r.centerCap=action==="tightCenter"?800:1500;r.makerCap=action==="tightMaker"?700:2000;r.denialRate=action==="highDenials"?0.12:0.02;r.stage="approve";
+      record(r,SOURCE.policy,"Selected example available limits of "+money(r.centerCap)+" for the center and "+money(r.makerCap)+" for the manufacturer; center denial rate "+Math.round(100*r.denialRate)+"%.","MOCK-LIMITS");
+    }else if(action==="approve" && is("approve") && r.pilot && r.terms && r.verified){
+      if(r.suspended || r.denialRate>0.10 || advancedPrincipal>r.centerCap || advancedPrincipal>r.makerCap){
+        r.stage="overdraft";record(r,SOURCE.terms,"Draw blocked by the signed limit scenario. No principal released.","LIMIT-"+r.caseId);
+      }else{
+        r.stage="release";record(r,SOURCE.terms,"Independent administrator approved the certified "+money(advancedPrincipal)+" advance.","APP-"+r.caseId);
+      }
+    }else if(action==="release" && is("release") && r.pilot && r.terms && r.verified && !r.suspended){
+      r.outstanding=advancedPrincipal;r.stage="paid";
+      record(r,SOURCE.capital,"Custodian released the approved draw under dual control.","DRAW-"+r.caseId,advancedPrincipal);
+    }else if(action==="age" && is("paid","mismatch","denied","reversed")){
+      runClock(r);
+    }else if(action==="full" && is("paid") && r.received<certifiedSpread){
+      deposit(r,certifiedSpread-r.received);
+    }else if(action==="partial" && is("paid") && r.received===0){
+      deposit(r,600);
+    }else if(action==="unmatched" && is("paid")){
+      r.deposit=certifiedSpread-r.received;r.stage="mismatch";
+      r.remittance={filing:r.caseId,fill:r.caseId,deposit:"UNIDENTIFIED",amount:r.deposit,batchCredit:r.deposit+200,otherLines:250,offsets:50};
+      record(r,SOURCE.bank,"Money posted but the bank reference does not identify the filing. Cash held unapplied.","BANK-UNMATCHED-"+r.caseId);
+    }else if(action==="identify" && is("mismatch")){
+      r.stage="receipt";r.remittance.deposit=r.caseId;record(r,SOURCE.review,"Independent reviewer confirmed the corrected remittance reference against the bank record.","BANK-ADD-"+r.caseId);
+    }else if(action==="denial" && is("paid") && r.received===0){
+      r.stage="denied";r.review=true;record(r,SOURCE.filing,"Documented denial: evidence shows a rebate for this fill was already paid. Trace the original deposit.","DEN-"+r.caseId);
+    }else if(action==="locate" && is("denied")){
+      r.review=false;deposit(r,certifiedSpread);
+      record(r,SOURCE.review,"Located the existing rebate in the controlled account. No second rebate requested.","TRACE-"+r.caseId);
+    }else if(action==="sweep" && is("receipt")){
+      sweep(r);
+    }else if(action==="reverse" && is("settled","paid") && r.lastSweep){
+      const prior=r.lastSweep;
+      r.outstanding+=prior.principal;r.received-=prior.amount;r.residual-=prior.residual;r.lastSweep=null;r.review=true;r.closed=false;r.certifiedClose=false;r.stage="reversed";
+      record(r,SOURCE.capital,"Bank-return scenario. Custodian confirmed reversal of the whole receipt, including any center residual. Restored "+money(prior.principal)+" principal.","RETURN-"+prior.id,prior.principal,{reverses:prior.id});
+    }else if(action==="reopen" && is("reversed")){
+      r.stage="paid";r.review=false;record(r,SOURCE.review,"Reviewer confirmed the bank return. Reopened the receivable to trace replacement payment.","REVIEW-"+r.caseId);
+    }else if(action==="close" && is("settled") && !r.closed){
+      r.closed=true;r.suspended=false;r.review=false;record(r,SOURCE.review,"Independent reviewer reconciled bank, claim register and ledger; resolved this center’s sample flags.","CLOSE-"+r.caseId);
+    }else if(action==="certifyClose" && is("settled") && r.closed && !r.certifiedClose){
+      r.certifiedClose=true;record(r,SOURCE.terms,"Administrator certified the independently reconciled monthly balance and residual.","CERT-"+r.caseId);
+    }
+    refresh(r);
+  }
 
-  <div class="grid">
-    <div>
-      <div class="card">
-        <h2>Health centers near <span id="near">31201</span></h2>
-        <p class="sub">Open to everyone. Sliding-fee pricing. Most have same-week appointments. <em>Sample site list for the demo.</em></p>
-        <div id="sites"></div>
-      </div>
+  function chooseCase(r,s) {
+    const label=r.source==="current"?"Linked care referral "+(window.Care?.cases?.[r.linkedKey]?.code||""):"Prior qualifying visit";
+    return '<p class="muted">'+label+' · '+escape(r.caseId)+'. '+(r.source==="current"?'Visit status: '+escape(selectedCare(r,s)?.status||"Unbooked")+'.':'This synthetic claim can be tested independently of the live walkthrough.')+'</p>'+
+      details("Choose a claim",button("sample","Use prior qualifying visit")+button("current","Use current care referral"));
+  }
+  function model(r) {
+    return '<p class="muted">Illustration only. A '+money(certifiedSpread)+' certified price difference at an 85% advance rate yields '+money(advancedPrincipal)+' in principal. The remaining $150 stays unfinanced.</p>';
+  }
+  function controls(r,s){
+    if(r.stage==="setup")return ['Before funds move','Start the facility only after the pilot trigger, lender commitment, reserve terms, legal review and a tested center-titled controlled account under an accepted assignment and bank agreement. Care navigation can proceed while the facility is on hold.',
+      (r.pilot?'<p>✓ Active pilot modeled</p>':button("pilot","Model active federal pilot",true))+
+      (r.terms?'<p>✓ Executed agreements modeled</p>':button("terms","Model executed agreements",r.pilot))+chooseCase(r,s)];
+    if(r.stage==="certify"){
+      const ready=r.source==="sample"||selectedCare(r,s)?.status==="Visited";
+      return ['Center certifies eligibility','Check the encounter, patient relationship, participating site and pharmacy, product, units, payer status and dispense date.',
+        chooseCase(r,s)+(ready?button("certify","Certify the sample fill",true):'<p class="alert">Complete the current visit in the care walkthrough, or choose the prior qualifying visit above.</p>')+
+        details("Test an eligibility exception",button("missing","Missing encounter record")+button("exclude","Ineligible channel"))];
+    }
+    if(r.stage==="missing")return ['Resolve the missing record','The center holds the advance and keeps the care referral active.',r.source==="current"&&selectedCare(r,s)?.status!=="Visited"?'<p class="alert">Complete the visit in the care walkthrough first.</p>':button("fix","Link the supporting encounter",true)];
+    if(r.stage==="ineligible")return ['Keep this fill out of the facility','The center’s compliance lead reviews any past purchase. The patient can still use the care referral.',button("newSample","Open another sample fill",true)];
+    if(r.stage==="file"||r.stage==="returned")return ['Center files the claim',r.stage==="file"?'File within 45 calendar days of dispensing in the ordinary case. This example files on day 4. A complete filing starts the 10-calendar-day manufacturer response period.':'The manufacturer returned incomplete data. This example corrects it two days later; the response clock starts with the complete resubmission.',
+      button("file",r.stage==="file"?"Submit complete filing":"Correct and resubmit",true)+(r.stage==="file"?details("Test incomplete data",button("incomplete","Return incomplete filing")):"")];
+    if(r.stage==="verify")return ['GPCA verifies participation','Check the submitting center against the program’s registered participants and link the verification to the filing.',button("verify","Verify center participation",true)];
+    if(r.stage==="approve"||r.stage==="overdraft")return ['Independent administrator checks the draw',r.stage==="approve"?'Compare the draw with remaining exposure capacity. Check the center’s denial rate against an illustrative 10% limit.':'The proposed draw breaches an exposure or denial-rate limit. Hold it for independent review; the buttons below compare alternate approved-limit scenarios.',
+      model(r)+'<p>Available under center limit <strong>'+money(r.centerCap)+'</strong> · Manufacturer limit <strong>'+money(r.makerCap)+'</strong> · Center denial rate <strong>'+Math.round(100*r.denialRate)+'%</strong></p>'+
+      (r.stage==="approve"?button("approve","Check limits and approve",true):"")+details("Compare concentration limits",button("tightCenter","Model $800 center limit")+button("tightMaker","Model $700 manufacturer limit")+button("highDenials","Model 12% denial rate")+button("normalLimits","Model standard limits"))];
+    if(r.stage==="release")return ['Custodian releases principal','The custodian acts only on the administrator’s approval. The center, GPCA and ledger preparer cannot release the money.',button("release","Release $850 under dual control",true)];
+    if(r.stage==="paid")return ['Receive a rebate or work the exception','The manufacturer pays the covered entity through its controlled account or issues a documented denial. A response deadline does not guarantee cash.',
+      button("full",r.received?"Post remaining rebate":"Post full $1,000 rebate",true)+
+      details("Try a different outcome",(r.received===0?button("partial","Post $600 partial rebate")+button("denial","Document a duplicate-paid denial"):"")+button("unmatched","Post an unmatched deposit")+(r.lastSweep?button("reverse","Reverse the last matched receipt"):""))];
+    if(r.stage==="mismatch")return ['Trace the bank credit','The deposit is held unapplied until the dispensing record, manufacturer filing and bank remittance can be matched.',button("identify","Verify corrected remittance",true)];
+    if(r.stage==="denied")return ['Review the documented denial','The example denial cites a verified duplicate payment. Principal stays outstanding until a prior payment is traced or authorized loss terms are applied.',button("locate","Trace the original bank deposit",true)];
+    if(r.stage==="receipt")return ['Match three records and repay','The ledger ties the fill to the filing and the claim-level remittance to the bank batch, including offsets. The sweep applies only to matched principal.','<p>This claim <strong>'+money(r.deposit)+'</strong> + other lines $250 − offsets $50 = bank batch <strong>'+money(r.deposit+200)+'</strong>.</p>'+button("sweep","Match records and sweep principal",true)];
+    if(r.stage==="reversed")return ['Review the reversing entry','The original sweep remains in the audit trail. A linked offset restores the balance after a confirmed bank return.',button("reopen","Review return and reopen receivable",true)];
+    return [r.certifiedClose?'Monthly balance certified':r.closed?'Administrator certifies the month':'Independent close',r.certifiedClose?'The claim history and certified position are available directly to the administrator, reviewer and auditor.':r.closed?'The administrator checks the independently reviewed position and signs the monthly balance.':'The claim is repaid. An independent reviewer checks bank activity, the claim register, principal and residual before monthly certification.',
+      (r.certifiedClose?'':r.closed?button("certifyClose","Certify reviewed balance",true):button("close","Reconcile for monthly certification",true))+details("Test a bank return",button("reverse","Post linked reversing entry"))];
+  }
+  function render(s){
+    const r=s.rx || initial(), step=controls(r,s), n=age(r);
+    const stage=states[r.stage]||"Review";
+    const rows=r.events.slice().reverse().map(e=>'<tr><td>'+escape(e.id)+'</td><td>Day '+escape(e.day)+'</td><td>'+escape(e.role)+'</td><td>'+escape(e.event)+'<br><small>'+escape(e.source)+'</small></td><td>'+money(e.balance)+'</td></tr>').join("");
+    const report=r.events.length?'<div class="rx-log" style="overflow-x:auto"><table><thead><tr><th>Entry</th><th>Day</th><th>Actor</th><th>Event and source</th><th>Principal balance</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<p class="muted">No ledger events yet.</p>';
+    const metrics=[["Outstanding principal",money(r.outstanding)],["Cash awaiting match",money(r.deposit)],["Residual to center",money(r.residual)]];
+    const aging=r.outstanding>0 && ["paid","reversed","mismatch","denied"].includes(r.stage)&&n!==null&&n<60?button("age","Advance to day "+(n<10?10:n<30?30:60)):"";
+    return '<section class="panel"><div class="sectionHead"><div><p class="eyebrow">340B bridge facility</p><h2>'+escape(step[0])+'</h2></div><span class="chip">'+escape(stage)+'</span></div>'+
+      '<p>'+escape(step[1])+'</p><div class="rx-actions">'+step[2]+'</div></section>'+
+      '<section class="panel"><div class="sectionHead"><h3>Claim position</h3><span class="chip">'+escape(r.caseId)+'</span></div>'+
+      '<div class="grid2">'+metrics.map(m=>'<div class="kv"><small>'+escape(m[0])+'</small><strong>'+escape(m[1])+'</strong></div>').join('')+'</div>'+
+      (n!==null?'<p class="muted">'+n+' calendar days since complete filing. '+(r.suspended?'New center draws are suspended pending independent review.':ageFlag(r)?'An aging exception is open.':'')+'</p>':'')+aging+'</section>'+
+      '<section class="panel">'+details('Audit trail · '+r.events.length+' entries',report)+'<p class="muted">Illustrative roles and amounts. The audit trail is append-only within this local walkthrough. Production controls would require separate identities, custody and independent access.</p></section>';
+  }
+  window.Pharmacy={render,act,initial};
+})();
+</script><script>/* Georgia Access Points committee demonstration. All amounts are USD. */
+(() => {
+  "use strict";
 
-      <div class="card" style="margin-top:14px">
-        <h2>Three-minute check: what you qualify for</h2>
-        <p class="sub">Answer five questions. Nothing is sent anywhere in this demo.</p>
-        <div class="steps" id="steps"><i class="on"></i><i></i><i></i><i></i><i></i></div>
-        <div id="screen"></div>
-      </div>
-    </div>
+  const STATE = 45_000_000;
+  const FULL_PARTICIPANTS = 100_000;
+  const HOLD = 0.10;
+  const monthsText = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const valid = {
+    start: [2, 4], rate: [1000, 1150, 1200], collections: [50, 100],
+    hospital: [0, 27_500_000, 55_000_000], hospitalMonth: [1, 4, 7, 10, 12, 13],
+    ops: [0, 250_000, 500_000, 1_000_000, 2_000_000],
+  };
 
-    <div>
-      <div class="card">
-        <h2>What a visit will cost</h2>
-        <p class="sub">Health centers use a sliding fee based on household size and income. This is an estimate; the center confirms at check-in.</p>
-        <div class="row">
-          <div><label>People in your household</label><input type="number" id="hh" min="1" max="12" value="2"></div>
-          <div><label>Monthly income (before taxes)</label><input type="number" id="inc" min="0" step="50" value="1800"></div>
-        </div>
-        <div class="fee" id="fee"></div>
-        <div class="note">Includes a primary-care visit. Labs, dental and behavioral health are on the same scale. Prescriptions through the center's 340B pharmacy are usually $4–$15.</div>
-      </div>
+  function initial() {
+    return {start: 2, rate: 1150, collections: 100, hospital: 55_000_000, hospitalMonth: 1, ops: 0, schedule: "costs", trueup: "open"};
+  }
 
-      <div class="card" style="margin-top:14px" id="bookcard">
-        <h2>Book an appointment</h2>
-        <p class="sub" id="booksub">Pick a center from the list, or call the navigator line.</p>
-        <label>Center</label><select id="bsite"></select>
-        <div class="row"><div><label>Day</label><select id="bday"></select></div><div><label>Time</label><select id="btime"><option>8:30 AM</option><option>10:15 AM</option><option>1:00 PM</option><option>3:45 PM</option></select></div></div>
-        <label>Mobile number for a text reminder</label><input type="tel" id="bphone" placeholder="(optional)">
-        <label style="display:flex;gap:8px;align-items:flex-start;margin-top:10px"><input type="checkbox" id="optin" checked style="margin-top:4px"> <span style="font-size:14px;color:var(--ink2)">If Georgia expands Medicaid, add me to the day-one enrollment list so I'm covered as soon as it starts.</span></label>
-        <button class="btn" id="book">Book this visit</button>
-        <button class="btn sec" id="call">Call a navigator: 1-8XX-GA-POINT</button>
-        <div class="callout">Sent here from an emergency room? Enter the code on your discharge sheet and your first visit is already scheduled.</div>
-      </div>
-    </div>
-  </div>
-</section>
+  function terms(s) {
+    const out = initial();
+    const f = s?.fin ?? s ?? {};
+    for (const [k, values] of Object.entries(valid)) {
+      const n = Number(f[k]);
+      if (values.includes(n)) out[k] = n;
+    }
+    if (f.schedule === "cash") out.schedule = "cash";
+    if (["usual", "stress"].includes(f.trueup)) out.trueup = f.trueup;
+    return out;
+  }
 
-<section id="state" class="hid">
-  <div class="hero" style="padding-bottom:8px">
-    <h1 style="font-size:30px">State view — the bridge, month 4</h1>
-    <p>What DCH and the Governor's office see monthly. Every number below is illustrative and generated for the demo; the live version reads GPCA enrollment, center visit data and hospital ED referral files.</p>
-  </div>
-  <div class="kpis">
-    <div class="kpi"><div class="l">Enrolled in a medical home</div><div class="v">31,840</div><div class="d">target 25,000 by day 90</div></div>
-    <div class="kpi"><div class="l">Visits delivered</div><div class="v">58,212</div><div class="d">1.8 per enrollee</div></div>
-    <div class="kpi"><div class="l">ED referrals completed</div><div class="v">9,417</div><div class="d">from 23 hospitals</div></div>
-    <div class="kpi"><div class="l">Uncompensated care avoided (est.)</div><div class="v">$21.6M</div><div class="d">at $1,400 per diverted visit + inpatient</div></div>
-  </div>
-  <div class="grid">
-    <div class="card">
-      <h2>Enrollment by region</h2><p class="sub">Share of regional uninsured population reached. Rural regions lag; mobile units start in month 5.</p>
-      <div class="bars" id="regions"></div>
-    </div>
-    <div class="card">
-      <h2>Day-one expansion list</h2><p class="sub">People screened who would qualify under expansion and opted in.</p>
-      <div class="kpi" style="border:0;padding:0"><div class="v">24,905</div><div class="d">78% of enrollees; median household income 64% of poverty</div></div>
-      <table style="margin-top:10px"><thead><tr><th>Path today</th><th class="n">People</th></tr></thead><tbody>
-        <tr><td>Coverage gap (no option)</td><td class="n">14,110</td></tr>
-        <tr><td>Pathways-eligible, not enrolled</td><td class="n">6,380</td></tr>
-        <tr><td>Lost Georgia Access in 2026</td><td class="n">4,415</td></tr>
-      </tbody></table>
-    </div>
-  </div>
-  <div class="card" style="margin-bottom:40px">
-    <h2>Counties without a site within 30 minutes</h2><p class="sub">The year-one fix for each, and status.</p>
-    <table><thead><tr><th>County</th><th>Newly uninsured (est.)</th><th>Fix</th><th>Status</th></tr></thead><tbody>
-      <tr><td>Clay</td><td>310</td><td>Mobile unit, Tuesdays</td><td><span class="pill">Live</span></td></tr>
-      <tr><td>Taliaferro</td><td>140</td><td>Co-locate at county health dept.</td><td><span class="pill w">Month 5</span></td></tr>
-      <tr><td>Echols</td><td>260</td><td>School-based site</td><td><span class="pill w">Month 6</span></td></tr>
-      <tr><td>Webster</td><td>190</td><td>Mobile unit, Thursdays</td><td><span class="pill">Live</span></td></tr>
-      <tr><td>Quitman</td><td>170</td><td>Mobile unit, Tuesdays</td><td><span class="pill">Live</span></td></tr>
-    </tbody></table>
-  </div>
-</section>
-</main>
+  function dateLabel(start, m) {
+    const number = start + m - 2;
+    const year = 2027 + Math.floor(number / 12);
+    const calendar = number % 12;
+    return {label: monthsText[calendar] + " " + year, fy: year + (calendar >= 6 ? 1 : 0)};
+  }
 
-<footer><div class="wrap">Georgia Access Points is a demonstration built by Cura Consulting Group for the Georgia's Promise transition. Site list, prices and state figures are sample data. Not affiliated with any state agency.</div></footer>
-<div class="toast" id="toast"></div>
+  function enrolled(m) {
+    if (m <= 3) return m * 25_000 / 3;
+    if (m <= 6) return 25_000 + (m - 3) * 35_000 / 3;
+    return 60_000 + (m - 6) * 40_000 / 6;
+  }
 
-<script>
-// ---- sample data (public org names and cities; no addresses or phone numbers) ----
-const ZIPS={30310:[33.73,-84.42,'Atlanta'],31201:[32.84,-83.63,'Macon'],31401:[32.08,-81.09,'Savannah'],31701:[31.58,-84.16,'Albany'],30501:[34.30,-83.82,'Gainesville'],39817:[30.90,-84.58,'Bainbridge'],30720:[34.77,-84.97,'Dalton'],30901:[33.47,-81.97,'Augusta'],31601:[30.83,-83.28,'Valdosta'],31021:[32.54,-82.90,'Dublin'],30223:[33.25,-84.26,'Griffin'],31520:[31.15,-81.49,'Brunswick'],30907:[33.52,-82.08,'Augusta'],30044:[33.93,-84.07,'Lawrenceville'],31088:[32.61,-83.65,'Warner Robins'],30303:[33.75,-84.39,'Atlanta'],31750:[31.71,-83.25,'Fitzgerald'],30161:[34.26,-85.16,'Rome']};
-const SITES=[
- ['Community Health Care Systems','Tennille',32.94,-82.81,['rural']],['Community Health Care Systems','Macon',32.85,-83.65,[]],['First Choice Primary Care','Macon',32.83,-83.64,[]],
- ['Mercer Medicine Primary Care','Macon',32.84,-83.63,[]],['Primary Care of Southwest Georgia','Blakely',31.38,-84.93,['rural','mobile']],['Albany Area Primary Health Care','Albany',31.57,-84.17,[]],
- ['Albany Area Primary Health Care','Sylvester',31.53,-83.83,['rural']],['Southwest Georgia Health Care','Cuthbert',31.77,-84.79,['rural']],['Curtis V. Cooper Primary Health Care','Savannah',32.07,-81.10,[]],
- ['J.C. Lewis Primary Health Care Center','Savannah',32.05,-81.11,[]],['Diversity Health Center','Hinesville',31.85,-81.60,[]],['Coastal Community Health Services','Brunswick',31.16,-81.50,[]],
- ['Southside Medical Center','Atlanta',33.73,-84.38,[]],['Mercy Care','Atlanta',33.76,-84.39,['mobile']],['Family Health Centers of Georgia','Atlanta',33.75,-84.42,[]],
- ['Good Samaritan Health Center','Atlanta',33.78,-84.42,[]],['West End Medical Centers','Atlanta',33.74,-84.43,[]],['Center for Pan Asian Community Services (Cosmo Health)','Doraville',33.90,-84.28,[]],
- ['Oakhurst Medical Centers','Stone Mountain',33.80,-84.17,[]],['Four Corners Primary Care','Norcross',33.94,-84.20,[]],['Medlink Georgia','Colbert',34.03,-83.21,['rural']],
- ['Georgia Mountains Health Services','Dahlonega',34.53,-83.98,['rural']],['Georgia Highlands Medical Services','Cumming',34.21,-84.14,[]],['North Georgia Healthcare Center','Ringgold',34.92,-85.11,['rural']],
- ['Christ Community Health Services Augusta','Augusta',33.47,-81.97,[]],['Medical Associates Plus','Augusta',33.46,-82.02,[]],['East Georgia Healthcare Center','Swainsboro',32.60,-82.33,['rural']],
- ['South Central Primary Care Center','Ocilla',31.59,-83.25,['rural']],['Valley Healthcare System','Columbus',32.47,-84.99,[]],['Palmetto Health Council','Palmetto',33.52,-84.67,[]],
- ['Southwest Georgia Health Care','Donalsonville',31.04,-84.88,['rural']],['Primary Care of Southwest Georgia','Bainbridge',30.90,-84.57,['rural']],['Neighborhood Improvement Project','Augusta',33.48,-81.98,[]],
- ['Harbin Clinic Community Health','Rome',34.25,-85.17,[]],['Tri-County Health System','Warrenton',33.41,-82.66,['rural']],['McKinney Medical Center','Waycross',31.21,-82.35,['rural']],
- ['Whitefoord','Atlanta',33.75,-84.33,[]],['Georgia Primary Care Mobile Unit','Thomasville',30.84,-83.98,['mobile','rural']],['Southside Medical Center','Riverdale',33.57,-84.41,[]],['Georgia Highlands Medical Services','Dalton',34.77,-84.97,[]]
-];
-const $=s=>document.querySelector(s);
-const toast=(m)=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove('show'),3200)};
-const dist=(a,b,c,d)=>{const R=3959,p=Math.PI/180,dl=(c-a)*p,dn=(d-b)*p,h=Math.sin(dl/2)**2+Math.cos(a*p)*Math.cos(c*p)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
-let CUR=[];
-function findZip(z){
-  let k=ZIPS[z];if(!k){const n=Object.keys(ZIPS).sort((x,y)=>Math.abs(x-z)-Math.abs(y-z))[0];k=ZIPS[n];toast(`Showing centers near ${k[2]} (closest area in the demo to ${z})`);}
-  $('#near').textContent=z+' · '+k[2];
-  CUR=SITES.map(s=>({name:s[0],city:s[1],tags:s[4],mi:dist(k[0],k[1],s[2],s[3])})).sort((a,b)=>a.mi-b.mi).slice(0,6);
-  $('#sites').innerHTML=CUR.map((s,i)=>`<div class="site"><div><b>${s.name}</b><div class="m">${s.city}${s.tags.map(t=>` <span class="tag ${t}">${t==='rural'?'Rural site':'Mobile unit'}</span>`).join('')}</div><div class="m">Next opening: ${['Tomorrow','Thu','Fri','Mon','Tue','Wed'][i]} · Primary care, dental, behavioral health</div></div><div class="d"><strong>${s.mi<1?'<1':Math.round(s.mi)}</strong><small>miles</small><br><button data-i="${i}">Book</button></div></div>`).join('');
-  $('#bsite').innerHTML=CUR.map((s,i)=>`<option value="${i}">${s.name} — ${s.city}</option>`).join('');
-  $('#sites').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('#bsite').value=b.dataset.i;$('#bookcard').scrollIntoView({behavior:'smooth',block:'center'});toast('Center selected. Pick a day and time.')});
-}
-$('#zipform').onsubmit=e=>{e.preventDefault();findZip($('#zip').value.trim()||'31201')};
-document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{$('#zip').value=b.dataset.z;findZip(b.dataset.z)});
-// days
-const dsel=$('#bday');for(let i=1;i<=7;i++){const d=new Date();d.setDate(d.getDate()+i);if(d.getDay()===0)continue;dsel.innerHTML+=`<option>${d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}</option>`}
-$('#book').onclick=()=>{const s=CUR[$('#bsite').value];toast(`Booked: ${s.name}, ${$('#bday').value} at ${$('#btime').value}. ${$('#optin').checked?'You are on the day-one list.':''} (Demo: nothing was sent.)`)};
-$('#call').onclick=()=>toast('Navigator line: 7am–7pm, English and Spanish. In the demo this would place the call.');
-// ---- sliding fee (2026 poverty guidelines, approximate) ----
-const FPL=(hh)=>15650+5500*(hh-1);
-function fee(){const hh=+$('#hh').value||1,inc=(+$('#inc').value||0)*12,pct=inc/FPL(hh)*100;let tier,price,why;
-  if(pct<=100){tier='A';price='$25';why='at or below the poverty line: nominal fee'}else if(pct<=125){tier='B';price='$40';why='20% of the visit cost'}else if(pct<=150){tier='C';price='$60';why='40% of the visit cost'}else if(pct<=175){tier='D';price='$85';why='60% of the visit cost'}else if(pct<=200){tier='E';price='$110';why='80% of the visit cost'}else{tier='F';price='$150–$180';why='full fee; still less than urgent care, and a payment plan is available'}
-  $('#fee').innerHTML=`<strong>${price} <span style="font-size:15px;font-weight:400">per visit</span></strong><span>Your household is about ${Math.round(pct)}% of the federal poverty level · tier ${tier}: ${why}.</span>`}
-$('#hh').oninput=fee;$('#inc').oninput=fee;
-// ---- screener ----
-const Q=[
- {k:'age',q:'How old are you?',o:['Under 19','19–64','65 or older']},
- {k:'inc',q:'About how much does your household earn in a month?',o:['Under $1,300','$1,300–$2,600','$2,600–$5,000','More than $5,000']},
- {k:'work',q:'Do you work, go to school, volunteer or train at least 80 hours a month?',o:['Yes','No','Not sure']},
- {k:'fam',q:'Does any of this apply?',o:['I am pregnant','I have a child under 19 at home','I am a veteran','None of these']},
- {k:'ins',q:'Did you have insurance in 2025?',o:['Yes, through Georgia Access (marketplace)','Yes, through a job','Yes, Medicaid or PeachCare','No']}
-];
-let step=0,ans={};
-function renderQ(){document.querySelectorAll('#steps i').forEach((i,n)=>i.classList.toggle('on',n<=step));
-  if(step>=Q.length)return result();
-  const q=Q[step];$('#screen').innerHTML=`<div class="q">${q.q}</div><div class="opts">${q.o.map(o=>`<button data-o="${o}">${o}</button>`).join('')}</div>${step?'<button class="btn sec" id="back" style="margin-top:10px">Back</button>':''}`;
-  $('#screen').querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{ans[q.k]=b.dataset.o;step++;renderQ()});const bk=$('#back');if(bk)bk.onclick=()=>{step--;renderQ()}}
-function result(){const lowInc=ans.inc==='Under $1,300',mid=ans.inc==='$1,300–$2,600',adult=ans.age==='19–64',kid=ans.age==='Under 19',senior=ans.age==='65 or older';
-  const R=[];
-  R.push({c:'yes',t:'Georgia Access Points medical home',d:'Yes, today. Book a visit at any center on the sliding scale. You do not need to qualify for anything else first.'});
-  if(kid||ans.fam==='I am pregnant')R.push({c:'yes',t:'Medicaid or PeachCare for Kids',d:'Likely eligible now. A navigator can file the application with you at your first visit.'});
-  if(adult&&lowInc)R.push({c:ans.work==='Yes'?'yes':'maybe',t:'Georgia Pathways',d:ans.work==='Yes'?'You appear to meet the income and 80-hour rules. Enrollment takes 30–45 days; the center sees you in the meantime.':'Income fits, but Pathways requires 80 hours a month of work, school or service, reported monthly. A navigator can walk through what counts.'});
-  if(adult&&lowInc&&ans.work!=='Yes')R.push({c:'maybe',t:'Coverage gap',d:'Below the poverty line but not in Pathways means no subsidized insurance exists for you today. You go on the day-one list for Medicaid expansion, and the medical home covers you until then.'});
-  if(adult&&(mid||ans.inc==='$2,600–$5,000'))R.push({c:'maybe',t:'Georgia Access (marketplace)',d:'You may qualify for a subsidized plan. Premiums rose for 2027 after the enhanced subsidies ended; a navigator can compare the cost against the sliding fee.'});
-  if(ans.fam==='I am a veteran')R.push({c:'maybe',t:'VA health care',d:'Enrollment may be available; the center can refer you to the nearest VA enrollment office.'});
-  if(senior)R.push({c:'yes',t:'Medicare',d:'You should be enrolled or eligible. The center accepts Medicare and can help with Part D and Extra Help.'});
-  R.push({c:'maybe',t:'Hospital financial assistance',d:'If you had an ER or hospital bill in the last year, nonprofit hospitals must screen you for charity care. Bring the bill to your first visit.'});
-  const dayone=adult&&(lowInc||mid);
-  $('#screen').innerHTML=R.map(r=>`<div class="res ${r.c}"><b>${r.t}</b><small>${r.d}</small></div>`).join('')+(dayone?`<div class="callout">Based on your answers you would likely qualify under Medicaid expansion. When you book, leave the day-one box checked and you will be enrolled the day it starts.</div>`:'')+`<button class="btn sec" id="again" style="margin-top:12px">Start over</button>`;
-  $('#again').onclick=()=>{step=0;ans={};renderQ()};
-  $('#booksub').textContent='Your check is done. Pick a center and a time.';
-}
-// ---- tabs / language ----
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));$('#public').classList.toggle('hid',b.dataset.v!=='public');$('#state').classList.toggle('hid',b.dataset.v!=='state');window.scrollTo({top:0})});
-let es=false;$('#lang').onclick=()=>{es=!es;$('#lang').textContent=es?'English':'Español';$('#h1').textContent=es?'¿Sin seguro? Aún puede ver a un médico esta semana.':'No insurance? You can still see a doctor this week.';$('#h1p').textContent=es?'Los centros de salud comunitarios de Georgia atienden a todos, con o sin seguro, y cobran según sus ingresos. Escriba su código postal para encontrar el más cercano, ver cuánto cuesta una visita y reservar.':'Community health centers across Georgia see everyone, insured or not, and charge based on what you earn. Enter your ZIP code to find the closest one, see what a visit costs, and book.';toast(es?'Demostración: solo el encabezado está traducido.':'Demo: only the header is translated.')};
-// ---- state view bars ----
-const REG=[['Metro Atlanta',38,41],['Augusta / CSRA',31,29],['Macon / Central',27,26],['Savannah / Coast',24,22],['Columbus / West',19,18],['Albany / Southwest',14,21],['Valdosta / South',12,19],['North Georgia',16,15]];
-$('#regions').innerHTML=REG.map(r=>`<div class="bar"><div>${r[0]}</div><div><i style="width:${r[1]*2.2}%"></i></div><span>${r[1]}%</span></div>`).join('')+`<div class="bar" style="margin-top:6px;color:var(--mut);font-size:12px"><div></div><div>share of estimated uninsured enrolled</div><div></div></div>`;
-// init
-findZip('31201');fee();renderQ();
-</script>
-</body>
-</html>
+  function totals(s) {
+    const f = terms(s);
+    const financing = STATE + f.hospital;
+    const months = [];
+    let participantYears = 0, grossCare = 0, collections = 0, netCare = 0, fy27Uses = 0, fy28Uses = 0;
+    let cumulative = 0, firstAccrualShortMonth = null;
+
+    for (let m = 1; m <= 12; m++) {
+      const {label, fy} = dateLabel(f.start, m);
+      const end = enrolled(m);
+      const average = (enrolled(m - 1) + end) / 2;
+      const exposure = average / 12;
+      const gross = exposure * f.rate;
+      const fees = exposure * f.collections;
+      const net = gross - fees;
+      const uses = net + f.ops;
+      participantYears += exposure;
+      grossCare += gross;
+      collections += fees;
+      netCare += net;
+      cumulative += uses;
+      if (fy === 2027) fy27Uses += uses;
+      else fy28Uses += uses;
+      if (firstAccrualShortMonth === null && cumulative > financing + 0.005) firstAccrualShortMonth = m;
+      months.push({m, label, fy, end, average, gross, fees, net, uses, cumulative, budgetRoom: financing - cumulative});
+    }
+
+    // Separate hypothetical bank schedule. In the workbook column M is incurred retainage,
+    // not year-end cash. Pay the 90% advance on the first month of each program quarter.
+    // For this cash illustration the remaining 10% becomes due in month 5/8/11/14.
+    const quarters = [0, 1, 2, 3].map(q => {
+      const clinical = months.slice(q * 3, q * 3 + 3).reduce((sum, v) => sum + v.net, 0);
+      return {clinical, advance: clinical * (1 - HOLD), retained: clinical * HOLD};
+    });
+    let stateCash = 0, hospitalCash = 0, clinicalDue = 0, opsDue = 0;
+    let firstCashShortMonth = null, released = 0, hospitalReceipts = 0;
+    for (const v of months) {
+      const m = v.m;
+      const stateIn = m === 1 ? STATE : 0;
+      const hospitalIn = m === f.hospitalMonth ? f.hospital : 0;
+      stateCash += stateIn;
+      hospitalCash += hospitalIn;
+      hospitalReceipts += hospitalIn;
+      const advance = (m - 1) % 3 === 0 ? quarters[Math.floor((m - 1) / 3)].advance : 0;
+      const release = m >= 5 && (m - 5) % 3 === 0 ? quarters[(m - 5) / 3].retained : 0;
+      released += release;
+      clinicalDue += advance + release;
+      opsDue += f.ops;
+      const payOps = Math.min(opsDue, stateCash);
+      opsDue -= payOps;
+      stateCash -= payOps;
+      const hospitalPaid = Math.min(clinicalDue, hospitalCash);
+      clinicalDue -= hospitalPaid;
+      hospitalCash -= hospitalPaid;
+      const statePaid = Math.min(clinicalDue, stateCash);
+      clinicalDue -= statePaid;
+      stateCash -= statePaid;
+      const unpaid = Math.max(0, opsDue + clinicalDue);
+      if (firstCashShortMonth === null && unpaid > 0.005) firstCashShortMonth = m;
+      Object.assign(v, {stateIn, hospitalIn, advance, release, stateCash, hospitalCash, unpaid, actualPaid: payOps + hospitalPaid + statePaid});
+    }
+    const heldDuringYear = quarters.reduce((v,q) => v + q.retained, 0);
+    const operatingCost = f.ops * 12, fullNetCare = FULL_PARTICIPANTS * (f.rate - f.collections);
+    return {participantYears, grossCare, collections, netCare, operatingCost, totalUses: cumulative,
+      financing, budgetRoom: financing - cumulative, clinicalRoom: financing - netCare,
+      fullNetCare, fullBalance: financing - fullNetCare - operatingCost,
+      fy27Uses, fy28Uses, months, quarters, firstAccrualShortMonth, firstCashShortMonth,
+      hospitalReceipts, heldDuringYear, holdbackDueLater: quarters[3].retained, holdsReleased: released,
+      stateCash, hospitalCash, unpaidAtEnd: Math.max(0, clinicalDue + opsDue)};
+  }
+
+  function rosterExample(s) {
+    const f = terms(s), unit = (f.rate - f.collections) / 12;
+    const estimated = 1000;
+    const retro = f.trueup === "stress" ? 120 : 20;
+    const duplicates = f.trueup === "stress" ? 10 : 5;
+    const payableMonths = estimated - retro - duplicates;
+    const initialAdvance = estimated * unit * (1 - HOLD);
+    const entitlement = payableMonths * unit;
+    return {retro, duplicates, payableMonths, unit, initialAdvance, entitlement, difference: entitlement - initialAdvance};
+  }
+
+  function act(action, s) {
+    if (!s || typeof s !== "object") return false;
+    if (!s.fin) s.fin = initial();
+    const a = String(action).replace(/^fin:/, "");
+    if (a.startsWith("set:")) {
+      const [, key, raw] = a.split(":");
+      const value = Number(raw);
+      if (!valid[key]?.includes(value)) return false;
+      s.fin[key] = value;
+      return true;
+    }
+    if (a === "costs" || a === "cash") s.fin.schedule = a;
+    else if (["open", "usual", "stress"].includes(a)) s.fin.trueup = a;
+    else return false;
+    return true;
+  }
+
+  const money = n => (n < 0 ? "−" : "") + "$" + Math.abs(n).toLocaleString("en-US", {maximumFractionDigits: 0});
+  const mm = n => (n < -0.005 ? "−" : "") + "$" + (Math.abs(n) / 1e6).toFixed(2) + "M";
+  const short = n => Math.abs(n) < .005 ? "—" : (n / 1e6).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  const integer = n => Math.round(n).toLocaleString("en-US");
+  function choose(label, key, options, f) {
+    return '<label>' + label + '<select data-field="fin:' + key + '">' + options.map(([v,t]) =>
+      '<option value="' + v + '"' + (f[key] === v ? " selected" : "") + '>' + t + '</option>').join("") + "</select></label>";
+  }
+  function button(label, action, selected) {
+    return '<button type="button" class="' + (selected ? "primary" : "secondary") + '" data-act="fin:' + action + '" aria-pressed="' + selected + '">' + label + "</button>";
+  }
+  function card(label, number, detail) {
+    return '<div class="panel"><div class="eyebrow">' + label + '</div><strong class="finNumber">' + number + '</strong><div class="muted">' + detail + '</div></div>';
+  }
+  function table(headers, rows, caption) {
+    return '<div class="finScroll" tabindex="0" role="region" aria-label="' + caption + '"><table><caption>' + caption + '</caption><thead><tr>' +
+      headers.map(h=>"<th scope=\"col\">" + h + "</th>").join("") + "</tr></thead><tbody>" +
+      rows.map(row=>"<tr><th scope=\"row\">" + row[0] + "</th>" + row.slice(1).map(x=>"<td>"+x+"</td>").join("")+"</tr>").join("") + "</tbody></table></div>";
+  }
+  function quarterExample(s) {
+    const f = terms(s), x = rosterExample(s);
+    const buttons = '<div class="finButtons">' + button("Reconcile roster", "usual", f.trueup==="usual") + button("Test a larger correction", "stress", f.trueup==="stress") + "</div>";
+    const base = "<p>A center forecasts 1,000 participant-months. At the selected net rate of " + x.unit.toLocaleString("en-US", {style: "currency", currency: "USD"}) + " per month (unrounded rate used), its 90% advance is <strong>" + money(x.initialAdvance) + "</strong>. The remaining 10% is pending review. This example follows the workbook’s net-care basis. Center contracts would set who retains collections and the basis for advances.</p>";
+    const detail = f.trueup === "open" ? "<p class=\"muted\">Choose a roster example to calculate the payment or recovery.</p>" :
+      '<div class="finResult"><strong>' + (x.difference >= 0 ? "Release " + money(x.difference) + " after approval" : "Offset " + money(-x.difference) + " against the next advance") +
+      "</strong><p>Remove " + x.retro + " months paid under retroactive coverage and " + x.duplicates + " separate duplicate-funded months. " +
+      integer(x.payableMonths) + " distinct eligible months support " + money(x.entitlement) + " total. Subtract the " + money(x.initialAdvance) +
+      " already paid. Net the adjustment once and retain the supporting records.</p></div>";
+    return '<section class="panel"><div class="eyebrow">Center payment control</div><h3>Reconcile a sample quarter</h3>' + base + buttons + detail +
+      '<p class="muted">Separate synthetic roster. It demonstrates a close within 45 days and does not change the statewide projection.</p></section>';
+  }
+
+  function render(s) {
+    const f = terms(s), t = totals(s), cashView = f.schedule === "cash";
+    const ctrl = [
+      choose("First service month","start",[[2,"February 2027"],[4,"April 2027"]],f),
+      choose("Annual care rate","rate",valid.rate.map(v=>[v,money(v)]),f),
+      choose("Annual collections per patient","collections",[[50,"$50"],[100,"$100"]],f),
+      choose("Proposed hospital funding","hospital",[[0,"$0"],[27500000,"$27.5 million"],[55000000,"$55 million"]],f),
+      choose("Hospital cash available","hospitalMonth",valid.hospitalMonth.map(i=>[i,i===13?"After Year 1":dateLabel(f.start,i).label]),f),
+      choose("Monthly operations assumption","ops",valid.ops.map(v=>[v,v===0?"Unpriced · $0 in model":money(v)+" / month"]),f),
+    ].join("");
+    const costRows=t.months.map(v=>[v.label,integer(v.end),short(v.net),short(f.ops),short(v.uses),short(v.budgetRoom)]);
+    const cashRows=t.months.map(v=>[v.label,short(v.stateIn),short(v.hospitalIn),short(v.advance+v.release),short(v.actualPaid),short(v.stateCash),short(v.hospitalCash),short(v.unpaid)]);
+    const details = cashView ?
+      "<p>For this illustration, the state deposits its full $45M in month one. The hospital deposit is separately restricted to clinical care. State dollars pay operations first, then any clinical amount the hospital account cannot cover. An unmet amount stays due until an eligible receipt is available.</p>" +
+      "<p>Quarter-start advances pay 90% of estimated net care. Clean rosters release each 10% holdback in the second month after quarter-end. Year 1 creates " + mm(t.heldDuringYear) + " of holdbacks. " + mm(t.holdbackDueLater) + " becomes due after month 12 under this schedule. The bank view assumes all scheduled collections are realized on time.</p>" +
+      table(["Month","State in","Hospital in","Clinical due¹","Paid²","State cash","Hospital cash","Past due"],cashRows,"Illustrative cash movement · $ millions") +
+      '<p class="muted">¹ New clinical amounts due, including releases. ² Includes operations, current outlays and any catch-up payments. Closing cash may include restricted dollars.</p>' :
+      "<p>The workbook ramps to 25,000 participants at month 3, 60,000 at month 6 and 100,000 at month 12. It prices the average of opening and closing participants each month. With " + integer(t.participantYears) + " participant-years, gross care is " + mm(t.grossCare) + " and assumed collections total " + mm(t.collections) + ".</p>" +
+      table(["Month","Month-end participants","Net care","Operations","Uses","Budget room¹"],costRows,"Workbook schedule · $ millions, except participants") +
+      '<p class="muted">¹ Proposed clinical financing less cumulative uses. Cash can be unavailable even when the full proposed budget covers incurred uses.</p>';
+    const shortage = t.firstCashShortMonth ? "First unpaid balance: " + t.months[t.firstCashShortMonth-1].label + ". " : "";
+    const finDate = t.months[0].label + "–" + t.months[11].label;
+    return '<div class="finView"><style>.finView{display:grid;gap:1rem}.finView p{line-height:1.5}.finView .finSettings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:.85rem 1rem}.finView .finSettings label{display:grid;gap:.35rem;font-size:.89rem;font-weight:650}.finView .finSettings select{padding:.6rem .65rem;width:100%;min-height:2.6rem;background-color:#fff;color:#142f48;border:1px solid #9eacb6;border-radius:6px;font:inherit}.finView .finKpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:.7rem}.finView .finNumber{display:block;font-size:clamp(1.45rem,3vw,2.15rem);letter-spacing:-.04em;line-height:1.25;margin:.35rem 0}.finView .finScroll{max-width:100%;overflow:auto}.finView table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.89rem}.finView th,.finView td{white-space:nowrap;text-align:right;padding:.45rem .6rem;border-bottom:1px solid #d4dfe6}.finView th:first-child,.finView td:first-child{text-align:left}.finView thead th{color:#26445a;background:#edf3f5}.finView caption{text-align:left;font-weight:700;padding:.7rem 0}.finView .finButtons{display:flex;gap:.5rem;flex-wrap:wrap}.finView .finResult{margin-top:.8rem;border-left:4px solid #e7b332;padding:.55rem .8rem;background:#faf6e6}.finView .finResult p{margin:.3rem 0}.finView .panel{min-width:0}.finView h3{margin:.35rem 0}</style>' +
+      '<section class="panel"><div class="eyebrow">Scenario assumptions</div><h3>Year 1 funding and cash</h3><p>Change the launch date, collections or timing of the hospital contribution. The starting case reproduces the submitted workbook. All funding and operating inputs are planning assumptions.</p><div class="finSettings">' + ctrl + '</div></section>' +
+      '<div class="finKpis">' + [
+        card("Year 1 net care",mm(t.netCare),finDate),
+        card("Year 1 budget room",mm(t.budgetRoom),"After selected operations and proposed financing"),
+        card("Full-year balance",mm(t.fullBalance),"100,000 full-year participants at the selected rate"),
+        card("Year-end unpaid",mm(t.unpaidAtEnd),shortage || "Under the selected receipt and payment dates"),
+      ].join("") + '</div>' +
+      '<section class="panel"><h3>Fiscal-year split</h3><p>Modeled uses through June 30, 2027: <strong>' + mm(t.fy27Uses) + '</strong>. Remaining Year 1 uses in FY2028: <strong>' + mm(t.fy28Uses) + '</strong>. Monthly operations contribute ' + mm(t.operatingCost) + ' over the program year. GPCA must price them. The workbook’s $0 is a placeholder.</p></section>' +
+      '<section class="panel"><h3>Monthly schedule</h3><div class="finButtons">' + button("Incurred uses","costs",!cashView) + button("Cash receipts and payments","cash",cashView) + '</div>' + details + '</section>' +
+      quarterExample(s) +
+      '<section class="panel"><div class="eyebrow">Separate financing decisions</div><h3>Pharmacy capital and reserves</h3><p>The clinical budget excludes revolving loan principal, its first-loss reserve, finance charges and the proposed $24,500 measurement fee. Identify a permitted source for each. Phase 1 would size the lender line and loss exposure. A clinical budget balance or a 10% reporting holdback cannot be treated as available pharmacy capital.</p><p>Any sustainability reserve would need separate authority, permitted uses and confirmation of year-end treatment. Count secured, eligible funds before opening additional appointments.</p></section></div>';
+  }
+  window.Finance = {initial, render, act, totals};
+})();
+</script><script>/* The pilot is a separate group of illustrative referrals. It never changes statewide funds. */
+(() => {
+  'use strict';
+  const weeks = 13, referrals = {rural:20, urban:30}, slotPrice=150, supportCost=12000;
+  const fields={
+    rural:[0,4,8,12,16,20], urban:[0,5,10,15,20,25,30],
+    attendance:[0,25,50,60,75,90,100], usual:[0,10,25,40,50,75],
+    funds:[0,12000,24000,43200,60000,74400,90000,109500]
+  };
+  const base={rural:12,urban:20,attendance:75,usual:25,funds:74400};
+  const presets=[
+    {id:'base',label:'Two staffed centers',values:base},
+    {id:'funding',label:'Less funding',values:{...base,funds:43200}},
+    {id:'attendance',label:'Lower attendance',values:{...base,attendance:50}},
+    {id:'hold',label:'No signed funds',values:{...base,funds:0}}
+  ];
+  const sections={model:'Test the pilot',evidence:'See the evidence',transition:'If coverage changes'};
+  const policies={
+    stays:{name:'Pathways continues',h:'Offer both doors at the first contact',p:'Offer help with the current Pathways or other coverage application. Keep the clinic booking available to an uninsured resident while an official decision is pending.',track:'Count the completed visit and the confirmed coverage start separately.'},
+    changes:{name:'Rules change or expansion is delayed',h:'Keep funded visits available during the transition',p:'Navigators verify current eligibility rules and keep referrals open. Georgia’s guidance describes January 1, 2027 changes for new applicants and review of existing members at their 2027 renewal. If expansion takes longer, reprice the next period and cap new commitments at signed funds and staffed slots.',track:'Compare the rural and urban wait lists, available funds, and continuity for patients already in care.'},
+    expands:{name:'Full coverage becomes available',h:'Help patients keep the clinician they know',p:'With consent, help the patient apply and confirm the payer’s effective date. Ask whether their clinician participates, arrange a warm handoff if needed, and reconcile overlapping bridge payments. A limited family-planning benefit only changes who pays for the covered service.',track:'Report confirmed coverage starts and continuity with a clinician. Stop duplicating payment from the effective date.'}
+  };
+  const fmt=new Intl.NumberFormat('en-US',{maximumFractionDigits:1});
+  const usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+  const currency=n=>usd.format(n);
+  const num=n=>fmt.format(n);
+  const percent=n=>num(n)+'%';
+  const initial=()=>({...base,section:'model',policy:'stays'});
+  function totals(p){
+    const referred=weeks*(referrals.rural+referrals.urban);
+    const capacity=weeks*(Math.min(referrals.rural,p.rural)+Math.min(referrals.urban,p.urban));
+    const paid=Math.min(capacity,Math.max(0,Math.floor((p.funds-supportCost)/slotPrice)));
+    const cost=paid?supportCost+paid*slotPrice:0;
+    const alternative=referred*p.usual/100;
+    const completed=paid*p.attendance/100;
+    const elsewhere=(referred-paid)*p.usual/100;
+    const all=completed+elsewhere;
+    const additional=all-alternative;
+    return {referred,capacity,paid,cost,alternative,completed,elsewhere,all,additional,rate:100*all/referred,per:additional>0?cost/additional:null};
+  }
+  function act(a,s){
+    const p=s.pilot||(s.pilot=initial());const [verb,key,value]=a.split(':');
+    if(verb==='preset'){const item=presets.find(x=>x.id===key);if(item)Object.assign(p,item.values)}
+    if(verb==='set'&&Object.hasOwn(fields,key)&&fields[key].includes(Number(value)))p[key]=Number(value);
+    if(verb==='section'&&Object.hasOwn(sections,key))p.section=key;
+    if(verb==='policy'&&Object.hasOwn(policies,key))p.policy=key;
+  }
+  const choice=(act,label,selected)=>'<button type="button" aria-pressed="'+selected+'" class="'+(selected?'primary':'secondary')+'" data-act="pilot:'+act+'">'+label+'</button>';
+  const link=(url,txt)=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+txt+'</a>';
+  const urls={ny:'https://pubmed.ncbi.nlm.nih.gov/34111367/',gbpi:'https://gbpi.org/pathways-to-coverage-three-years/',cms:'https://www.medicaid.gov/medicaid/section-1115-demo/demonstration-and-waiver-list/81441',dch:'https://pathways.georgia.gov/hr-1-changes-pathways',hrsa:'https://data.hrsa.gov/topics/healthcenters/uds/overview/state/ga/'};
+  function dropdown(key,title,p,format=String){
+    return '<label>'+title+'<select data-field="pilot:'+key+'">'+fields[key].map(v=>'<option value="'+v+'"'+(p[key]===v?' selected':'')+'>'+format(v)+'</option>').join('')+'</select></label>';
+  }
+  function bar(label,value,tone){
+    return '<div class="pilotBar"><div><span>'+label+'</span><b>'+percent(value)+'</b></div><div class="pilotTrack"><div class="pilotFill '+tone+'" style="width:'+value+'%"></div></div></div>';
+  }
+  function stat(title,val,caption){return '<div class="metric"><small>'+title+'</small><strong>'+val+'</strong><small>'+caption+'</small></div>'}
+  function model(p){
+    const n=totals(p),picked=presets.find(v=>Object.keys(base).every(k=>v.values[k]===p[k]));
+    const hold=n.paid===0, shortage=n.capacity>n.paid;
+    const note=hold?(n.capacity===0?'No staffed slots are offered. Keep referrals open and confirm capacity before spending pilot funds.':'Hold launch. There is no funding for a paid slot after fixed support. Modeled pilot spending is zero.'):(shortage?'Funding covers '+num(n.paid)+' of '+num(n.capacity)+' available slots. Limit bookings to funded appointments.':'Funding covers the modeled slots. The next check is whether centers can staff them without increasing existing-patient waits.');
+    return '<section class="panel pilotPresets"><div class="sectionHead"><div><p class="eyebrow">Illustrative planning cases</p><h2>Choose a scenario</h2></div><span class="chip">'+(picked?picked.label:'Custom assumptions')+'</span></div><div class="actions">'+presets.map(x=>choice('preset:'+x.id,x.label,x===picked)).join('')+'</div></section>'+
+      '<div class="pilotLayout"><section class="panel pilotControls"><p class="eyebrow">Inputs</p><h2>What can the centers offer?</h2><p>Plan for 13 service weeks. Each week, one rural center receives 20 referrals and one urban center receives 30.</p><div class="pilotFields">'+
+      dropdown('rural','Rural slots per week',p)+dropdown('urban','Urban slots per week',p)+dropdown('funds','Secured pilot funds in this scenario',p,currency)+dropdown('attendance','Funded bookings completed on time',p,percent)+dropdown('usual','Usual-care timely completion',p,percent)+'</div><p class="muted">Illustrative price: $150 per reserved slot, plus $12,000 in fixed support if the pilot launches. Actual partners must quote both.</p></section>'+
+      '<section class="panel pilotResult"><p class="eyebrow">Projected first visits · 10-business-day window</p><h2>How many more people get seen?</h2><div class="bigResult"><strong>'+((n.additional>0)?'+':'')+num(n.additional)+'</strong><span>expected additional timely first visits <br>among '+num(n.referred)+' unique referrals</span></div>'+
+      bar('Full cohort under usual care',p.usual,'control')+bar('Full cohort with the pilot',n.rate,'pilot')+
+      '<div class="metrics pilotMetrics">'+stat('Funded bookings',num(n.paid),num(n.capacity)+' available slots')+stat('Seen through pilot',num(n.completed),'Completed funded visits')+stat('Pilot spending',currency(n.cost),'Excludes statewide & 340B costs')+stat('Cost per additional visit',n.per===null?'—':currency(n.per),n.per===null?'No positive modeled gain':'Pilot spending ÷ added visits')+'</div><div class="'+(hold||shortage?'alert':'notice')+'">'+note+'</div></section></div>'+
+      '<section class="panel"><details class="decision"><summary>How the model counts all referrals</summary><p>All '+num(n.referred)+' referrals stay in the denominator. The model assumes all funded slots are booked. Each completed funded visit is assumed to occur within ten business days. Other referred residents continue at the usual-care completion rate.</p><p>Expected timely visits with the pilot = '+num(n.completed)+' through funded bookings + '+num(n.elsewhere)+' through usual care = '+num(n.all)+'. Usual care alone would yield '+num(n.alternative)+'. Fractions are expected counts across repeated cohorts. Dollars per additional visit use the unrounded difference. No positive gain leaves that ratio undefined.</p><p>The pilot model treats site slots as interchangeable for financing up to each site’s referral volume. Local agreements must confirm how capacity and funds are split. The administrative study and drug rebate facility require separate decisions.</p></details><details class="decision"><summary>What the state should measure before expanding</summary><p>Have Gloria and GPCA obtain signed weekly slots and pricing from both centers, and a hospital agreement to book before discharge. Record all referred patients, time to first completed visit, cost per additional timely visit, and existing-patient waits. Report rural and urban results separately.</p><p>Compare with a matched or phased usual-care cohort. To isolate the value of navigation, compare equivalent funded slots with and without active booking support. Review costs and existing-patient waits before authorizing more service weeks.</p></details></section>'+
+      '<section class="panel"><div class="sectionHead"><div><p class="eyebrow">Statewide planning case</p><h2>What if the proposed $55M hospital share falls through?</h2></div></div><p>Even if the state appropriates $45M, the phased first year would be short <b>$11.44M–$14.13M</b> for clinical care before operations at the proposed $1,150 annual rate. At 100,000 full-year participants, even a fully available $100M leaves a $5M–$10M clinical gap. These are separate statewide scenarios.</p><button data-view="finance" class="secondary">Open the Year 1 budget</button></section>';
+  }
+  function evidence(){
+    const pair=(h,a,b)=>'<section class="panel"><h3>'+h+'</h3>'+bar('Offered coordinated access',a,'pilot')+bar('Comparison group',b,'control')+'<p class="pp">'+(a-b)+' percentage points higher</p></section>';
+    return '<section class="panel"><p class="eyebrow">Randomized trial · ActionHealthNYC</p><h2>What changed when uninsured patients had a route to care?</h2><p>Nine to twelve months after enrollment, uninsured immigrant participants offered coordinated access in New York City more often reported having a primary care provider and seeing a doctor. These are observed study results. Georgia’s rural travel, staffing and prices require a local test.</p>'+link(urls.ny,'Read the published trial')+'</section>'+
+      '<div class="grid2 evidencePair">'+pair('Reported having a primary care provider',58,46)+pair('Reported seeing a doctor in the prior nine months',91,77)+'</div>'+
+      '<div class="grid2"><section class="panel"><div class="eyebrow">Georgia’s existing health centers</div><div class="evidenceStat">189,835</div><h3>Uninsured patients served in 2025</h3><p>Georgia’s 35 reporting health center awardees already provide care. The pilot would purchase additional staffed appointments and test whether navigation helps more people complete them.</p>'+link(urls.hrsa,'HRSA Georgia health center data')+'</section><section class="panel"><div class="eyebrow">Pathways enrollment</div><div class="evidenceStat">18,527</div><h3>Active members on June 30, 2026</h3><p>GBPI obtained the active count from Georgia DCH records. This is a dated enrollment snapshot. The uninsured health center count covers a different population and time period.</p>'+link(urls.gbpi,'GBPI analysis of DCH records')+'</section></div>'+
+      '<section class="panel"><h2>What would count as a Georgia result?</h2><p>Measure the share of everyone referred who completes a first visit within ten business days. Compare with similar patients under usual care, examine existing-patient waits and report rural and urban results separately. Any local emergency-department savings need their own comparison and direct-cost data.</p><button data-act="pilot:section:model" class="primary">Test a Georgia scenario</button></section>';
+  }
+  function transition(p){
+    const item=policies[p.policy];
+    return '<section class="panel"><p class="eyebrow">November 29, 2026 · Policy status</p><h2>Would the bridge still help if Pathways continues?</h2><p>CMS lists the waiver application as pending and the current demonstration’s expiration as December 31, 2026. Georgia has published January 2027 eligibility guidance. A replacement date and the timing of expansion remain open.</p><p>'+link(urls.cms,'CMS waiver record')+' · '+link(urls.dch,'Georgia eligibility guidance')+'</p><div class="actions">'+Object.entries(policies).map(([k,v])=>choice('policy:'+k,v.name,k===p.policy)).join('')+'</div></section>'+
+      '<div class="grid2"><section class="panel"><p class="eyebrow">Selected scenario</p><h2>'+item.h+'</h2><p>'+item.p+'</p><div class="notice">'+item.track+'</div></section><section class="panel"><p class="eyebrow">Friday discharge</p><h2>Give the patient a next appointment</h2><p>The hospital calls a participating clinic, the clinic accepts the referral and estimates the fee, and a navigator helps with travel or rebooking. Family planning and coverage outreach each require the patient’s permission.</p><p>The bridge buys outpatient services. Hospitalization and major specialty bills can still leave a patient exposed while uninsured.</p><button class="secondary" data-view="care">Walk through a referral</button></section></div>';
+  }
+  function render(s){
+    const p=s.pilot;
+    return '<section class="hero pilotHero"><div><p class="eyebrow">Committee decision</p><h1>What would 90 days buy?</h1><p>One rural center, one urban center and one hospital booking follow-up before discharge. Test what Georgia would get for the appointments it funds.</p></div></section>'+
+      '<div class="pilotTabs" role="group" aria-label="Pilot decision views">'+Object.entries(sections).map(([k,v])=>choice('section:'+k,v,k===p.section)).join('')+'</div>'+
+      (p.section==='evidence'?evidence():p.section==='transition'?transition(p):model(p));
+  }
+  window.Pilot={initial,totals,act,render};
+})();
+</script><script>(() => {
+  'use strict';
+  const storeKey='cura.carethisway.committee.v20261129.3';
+  const modules={care:Care,rx:Pharmacy,fin:Finance,pilot:Pilot};
+  const views=['pilot','care','pharmacy','finance','report'];
+  const titles={pilot:'90-day pilot',care:'Patient journey',pharmacy:'Pharmacy controls',finance:'Year 1 budget',report:'State oversight'};
+  const $=id=>document.getElementById(id);
+  const money=x=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(x);
+  const mm=x=>(x<-.0001?'−':'')+'$'+(Math.abs(x)/1e6).toFixed(2)+'M';
+  const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function initial(){const cases=Object.fromEntries(Object.keys(Care.cases).map(k=>[k,Care.initial(k)]));return {caseKey:'rural',cases,care:cases.rural,rx:Pharmacy.initial(),fin:Finance.initial(),view:'pilot',pilot:Pilot.initial(),publicReport:false}}
+  let s=initial();let persisted=true;
+  try{const raw=sessionStorage.getItem(storeKey);if(raw){const prior=JSON.parse(raw);if(prior.cases?.rural&&prior.rx&&prior.fin&&views.includes(prior.view)&&prior.cases[prior.caseKey]){s=prior;s.care=s.cases[s.caseKey];if(!s.pilot)s.pilot=Pilot.initial()}}}catch{persisted=false}
+  const fragment=location.hash.slice(1);if(views.includes(fragment))s.view=fragment;
+  function save(){try{const {care,...copy}=s;sessionStorage.setItem(storeKey,JSON.stringify(copy));}catch{persisted=false}}
+  function hero(label,title,body){return '<section class="hero"><div><p class="eyebrow">'+label+'</p><h1>'+title+'</h1><p>'+body+'</p></div></section>'}
+  function metric(label,value,help){return '<div class="metric"><small>'+label+'</small><strong>'+value+'</strong><small>'+help+'</small></div>'}
+  function chart(t){const max=Math.max(...t.months.map(x=>x.uses),1);return '<section class="panel trend"><div class="sectionHead"><div><p class="eyebrow">Phased launch</p><h2>How monthly costs grow</h2></div><span class="chip">Net care + operations</span></div><div class="bars" role="img" aria-label="Modeled monthly incurred uses increase from '+mm(t.months[0].uses)+' to '+mm(t.months[11].uses)+'. Exact values follow in the monthly table.">'+t.months.map((v,i)=>'<div class="barCol" title="'+v.label+': '+money(v.uses)+'"><span style="--height:'+Math.max(2,100*v.uses/max).toFixed(1)+'%"></span><small>'+v.label.split(' ')[0]+'</small></div>').join('')+'</div><div class="row spread"><small>'+t.months[0].label+' · '+mm(t.months[0].uses)+'</small><small>'+t.months[11].label+' · '+mm(t.months[11].uses)+'</small></div></section>'}
+  const topics=[
+    ['What if the hospital funding does not arrive?','The $55 million is conditional. OPB and DCH would verify the lawful, eligible source and signed terms. Switch the hospital contribution to zero or delay receipt in the budget view to see unpaid costs. Recruit to documented funding and staffed slots.','finance','Test the budget'],
+    ['How would we know additional patients can actually be seen?','Require a dated rural and urban clinic roster by service, location, language, and week. Count an accepted booking once, then report visits completed separately. Monitor existing-patient waits before expanding.','care','Test a missing slot'],
+    ['Could a pharmacy problem delay care?','The center can continue care while a prescription draw is held. A manufacturer denial, missing record or unverified pilot trigger affects a separate claim and financing process. The custodian releases funds only after approval.','pharmacy','Test a held advance'],
+    ['Who may control the money and the records?','Proposed roles separate center certification, GPCA participation checks, independent approval, custody, ledger preparation and review. Actual deployment requires independent access, enforceable bank instructions, lender terms and dual control.','pharmacy','Trace a synthetic claim'],
+    ['Can a favorable Year 1 balance pay for Year 2?','A budget balance combines timing assumptions over two state fiscal years. OPB, the Treasurer and counsel would confirm appropriation, carry-forward authority, account restrictions and liquidity. Payroll, eligible hospital uses and first-loss capital have separate rules.','finance','Inspect the cash schedule'],
+    ['Is a smaller emergency-department bill a state saving?','Visits and referrals in this walkthrough measure activity. An evaluation would compare repeat emergency visits per 1,000 participant-months with prelaunch trends and a comparable group, then reconcile hospital costs and collections. The budget gives the state no credit for projected savings.',null,null],
+    ['What decision does $24,500 buy?','The proposed four-to-six-week Phase 1 produces a staffed-capacity baseline, center-level cash model, exceptions report and prices for the later phases. DCH would document the procurement route, related phases and conflicts. Later vendor awards and facility capital require their own decisions.',null,null]
+  ];
+  function report(){
+    const cc=Object.values(s.cases),linked=cc.filter(c=>c.linked),seen=cc.filter(c=>c.status==='Visited'),covered=cc.filter(c=>c.coverage),future=cc.filter(c=>c.outreach),late=seen.filter(c=>c.days<=10);
+    const f=Finance.totals(s);const events=cc.flatMap(c=>c.events.map(e=>({...e,caseKey:c.key})));
+    const stat=(n)=>s.publicReport?(n<11?'Suppressed':String(n)):String(n);
+    const viewBtn='<button type="button" data-act="report:privacy" class="secondary">'+(s.publicReport?'Show internal sample':'Preview public report')+'</button>';
+    let table= s.publicReport?'<p class="notice">Small cells are suppressed in this public preview using an illustrative minimum of 11, including totals that could identify the suppressed cells. DCH would set the release rule. Individual events stay in the internal view.</p>':'<div class="tableScroll"><table><thead><tr><th>Case</th><th>Care status</th><th>Family planning</th><th>Coverage</th></tr></thead><tbody>'+cc.map(c=>'<tr><th scope="row">'+Care.cases[c.key].code+'</th><td>'+({New:'New referral',Finding:'Finding appointment',Booked:'Visit booked',Missed:'Awaiting rebooking',Visited:'Completed visit'})[c.status]+'</td><td>'+esc(c.limited?'Limited benefit recorded':c.family)+'</td><td>'+esc(c.screen)+'</td></tr>').join('')+'</tbody></table></div>';
+    return hero('State oversight','What the state could see','Watch the sample care records, finance scenario and claim ledger change as you work through the program.')+
+    '<section class="panel"><div class="sectionHead"><div><div class="eyebrow">'+(s.publicReport?'Public preview':'Internal demonstration')+'</div><h2>Access and follow-through</h2></div>'+viewBtn+'</div><div class="metrics">'+metric('Residents linked',stat(linked.length),'Unique accepted bookings')+metric('Visits completed',stat(seen.length),'Clinic-confirmed encounters')+metric('Confirmed coverage starts',stat(covered.length),'Full benefits verified')+metric('Future outreach',stat(future.length),'Residents with current consent')+'</div>'+table+'<p class="sourceNote">First visits completed within ten business days: '+stat(late.length)+'. The simulated outcomes use scheduled visit days. Annual enrollment and budget projections use a separate statewide planning cohort.</p></section>'+
+    '<section class="panel"><div class="sectionHead"><div><div class="eyebrow">Financial oversight</div><h2>Payments and exposure</h2></div></div><div class="metrics">'+metric('Year 1 budget position',mm(f.budgetRoom),'After entered operations')+metric('Full-year position',mm(f.fullBalance),'At 100,000 participants')+metric('Unpaid by month 12',mm(f.unpaidAtEnd),'Cash receipts scenario')+metric('Pharmacy principal',s.publicReport?'Suppressed':money(s.rx.outstanding),s.publicReport?'Small synthetic ledger':s.rx.exception?'Claim exception open':'Sample claim balance')+'</div><div class="actions"><button data-view="finance" class="secondary">Inspect budget</button><button data-view="pharmacy" class="secondary">Inspect pharmacy ledger</button></div></section>'+
+    '<section class="panel"><p class="eyebrow">Committee questions</p><h2>What would change the decision?</h2>'+topics.map(([q,a,v,l])=>'<details class="decision"><summary>'+q+'</summary><p>'+a+'</p>'+(v?'<button class="textbtn" data-view="'+v+'">'+l+'</button>':'')+'</details>').join('')+'</section>'+
+    (s.publicReport?'':'<section class="panel"><details><summary><strong>Care activity by case · '+events.length+' recorded actions</strong></summary><p>Events are grouped by synthetic case. Refreshing this tab retains the walkthrough when browser session storage is available.</p>'+events.map(e=>'<div class="logline"><strong>'+e.ref+' · '+e.role+'</strong>'+e.event+'</div>').join('')+'</details></section>')+
+    '<section class="panel sources"><h2>What the demonstration is based on</h2><p>Cura’s November 2026 decision brief, the financial controls redline and the Year 1 cash-flow workbook. Case details, appointment slots, bank entries and approvals are simulated. No patient data, appointments, insurance decisions or money move through this demo.</p><p><a href="https://georgia-access-points.vercel.app/" target="_blank" rel="noopener noreferrer">Original Georgia Access Points demo</a> · <a href="https://www.hrsa.gov/opa/340b-model-pilot-program" target="_blank" rel="noopener noreferrer">HRSA pilot terms</a> · <a href="https://dch.georgia.gov/providers/provider-types/hospital-providers/indigent-care-trust-fund" target="_blank" rel="noopener noreferrer">Georgia trust fund</a> · <a href="https://ost.georgia.gov/ipas-status-page" target="_blank" rel="noopener noreferrer">Georgia Treasury instructions</a></p></section>';
+  }
+  function render(){
+    const focused=document.activeElement;
+    const oldField=focused?.dataset?.field,oldAct=focused?.dataset?.act,oldType=focused?.type;
+    document.querySelectorAll('#tabs [data-view]').forEach(b=>{if(b.dataset.view===s.view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+    let content='';
+    if(s.view==='pilot')content=Pilot.render(s);
+    else if(s.view==='care')content=Care.render(s);
+    else if(s.view==='pharmacy')content=hero('Pharmacy controls','Follow a rebate dollar','Test a proposed 340B advance from center certification to bank reconciliation. The facility starts on hold.')+Pharmacy.render(s);
+    else if(s.view==='finance'){const html=Finance.render(s);content=hero('Year 1 budget','When the money is needed','Rebuild the first year from the participant ramp, then test what happens when collections, operations or receipts change.')+html.replace('<section class="panel"><h3>Fiscal-year split',chart(Finance.totals(s))+'<section class="panel"><h3>Fiscal-year split');}
+    else content=report();
+    $('main').innerHTML=content+(!persisted?'<p class="sourceNote">This browser keeps changes only until refresh.</p>':'');
+    if(oldField||oldAct){const candidates=$('main').querySelectorAll('[data-field],[data-act]');for(const el of candidates){if((oldField&&el.dataset.field===oldField)||(oldAct&&el.dataset.act===oldAct&&oldType===el.type)){el.focus({preventScroll:true});break;}}}
+  }
+  function switchView(v){if(!views.includes(v))return;s.view=v;try{history.replaceState(null,'','#'+v)}catch{}save();render();$('main').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});$('live').textContent=titles[v]+' opened.';}
+  function run(ns,a){if(ns==='report'){s.publicReport=!s.publicReport;}else if(modules[ns]){modules[ns].act(a,s)}save();render();$('live').textContent=titles[s.view]+' updated.';}
+  document.addEventListener('click',e=>{
+    const view=e.target.closest('[data-view]');if(view){if($('dialog').open)$('dialog').close();switchView(view.dataset.view);return}
+    const el=e.target.closest('[data-act]');if(el&&el.tagName!=='INPUT'&&!el.disabled){const [ns,...rest]=el.dataset.act.split(':');run(ns,rest.join(':'));}
+  });
+  document.addEventListener('change',e=>{const el=e.target;if(el.dataset.field){const [ns,k]=el.dataset.field.split(':');run(ns,'set:'+k+':'+el.value)}else if(el.dataset.act&&el.type==='checkbox'){const [ns,a]=el.dataset.act.split(':');run(ns,a)}});
+  const dlg=$('dialog');function show(content){$('dialogContent').innerHTML=content;dlg.showModal()}
+  $('help').onclick=()=>show('<p class="eyebrow">Facilitator guide</p><h2>A committee walkthrough</h2><ol class="guideList"><li><strong>Test the 90-day pilot.</strong>Compare the two-center case with reduced funding or lower attendance. See the published research and switch the coverage policy scenario.</li><li><strong>Book one resident.</strong>Open the rural discharge. Test no available slots, restore availability, book a staffed mobile visit and record completion. Offer family planning or coverage screening separately.</li><li><strong>Trace one claim.</strong>Assume both facility prerequisites. Choose the current referral or the prior visit. Certify, file, verify, approve and release. Try an unmatched deposit, then correct it and sweep the principal.</li><li><strong>Challenge the budget.</strong>Set the hospital contribution to zero. Compare the first year with full enrollment, then try delayed receipts and inspect the cash schedule.</li><li><strong>Review the result.</strong>Open state oversight. Compare booked to seen, test public suppression and identify evidence needed for the next decision.</li></ol><p>Use Reset to start a fresh demonstration. All actions are confined to this browser session.</p>');
+  $('reset').onclick=()=>{show('<h2>Start a fresh walkthrough?</h2><p>This clears the sample cases, budget settings and claim ledger for this browser tab.</p><div class="actions"><button class="primary" id="confirmReset">Reset sample data</button></div>');$('confirmReset').onclick=()=>{s=initial();dlg.close();switchView('pilot')}};
+  $('closeDialog').onclick=()=>dlg.close();
+  render();
+})();
+</script></body></html>
